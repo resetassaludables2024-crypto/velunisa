@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QuickBite — Panel Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <nav class="admin-nav">
+    <div class="nav-brand">
+      <span>⚡</span>
+      <span>QuickBite Admin</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="tab active" onclick="showTab('pedidos')">📋 Pedidos</button>
+      <button class="tab" onclick="showTab('productos')">🍽️ Productos</button>
+    </div>
+    <a href="/" class="btn-back">← Ver Tienda</a>
+  </nav>
+
+  <!-- PANEL PEDIDOS -->
+  <section class="admin-section" id="tab-pedidos">
+    <div class="section-header">
+      <h1>Pedidos <span id="totalPedidos" class="count-badge">0</span></h1>
+      <div class="filter-group">
+        <select id="filtroEstado" onchange="filtrarPedidos()">
+          <option value="">Todos los estados</option>
+          <option value="pendiente">Pendiente</option>
+          <option value="preparando">Preparando</option>
+          <option value="enviado">Enviado</option>
+          <option value="entregado">Entregado</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+        <button class="btn-refresh" onclick="cargarPedidos()">↻ Actualizar</button>
+      </div>
+    </div>
+    <div class="stats-row" id="statsRow"></div>
+    <div class="pedidos-grid" id="pedidosGrid">
+      <div class="loading">Cargando pedidos...</div>
+    </div>
+  </section>
+
+  <!-- PANEL PRODUCTOS -->
+  <section class="admin-section hidden" id="tab-productos">
+    <div class="section-header">
+      <h1>Productos <span id="totalProductos" class="count-badge">0</span></h1>
+      <button class="btn-add" onclick="abrirModalProducto()">+ Agregar Producto</button>
+    </div>
+    <div class="productos-table-wrap">
+      <table class="productos-table" id="productosTable">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="productosBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- MODAL PRODUCTO -->
+  <div class="modal-overlay" id="modalProducto" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Nuevo Producto</h2>
+        <button onclick="cerrarModalProducto()" class="close-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="productoId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre *</label>
+            <input type="text" id="pNombre" placeholder="Nombre del producto" />
+          </div>
+          <div class="form-group">
+            <label>Emoji</label>
+            <input type="text" id="pEmoji" placeholder="🍔" maxlength="4"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Precio *</label>
+            <input type="number" id="pPrecio" placeholder="0.00" step="0.01" min="0"/>
+          </div>
+          <div class="form-group">
+            <label>Categoría *</label>
+            <input type="text" id="pCategoria" placeholder="Hamburguesas, Pizzas..." />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea id="pDescripcion" placeholder="Descripción del producto..." rows="3"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="cerrarModalProducto()">Cancelar</button>
+        <button class="btn-confirm" onclick="guardarProducto()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

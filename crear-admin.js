@@ -1,0 +1,1 @@
+require('fs').writeFileSync('public/js/admin.js', '');console.log('ok')

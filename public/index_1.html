@@ -1,0 +1,2517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Velunisa — Alchemy Aromas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#231E18;--bg2:#2C2418;--bg3:#352B1E;
+  --forest:#2C2418;--moss:#3E3224;--sage:#7A8C6E;
+  --gold:#C4954A;--gold2:#D4A847;--gold3:#D4A847;--gpale:#F5EFE0;
+  --ink:#F5EFE0;--ink2:#C4954A;--muted:rgba(245,239,224,.45);--muted2:rgba(245,239,224,.28);
+  --border:rgba(196,149,74,.12);--border2:rgba(196,149,74,.07);
+  --night:#1C1410;--luna:#F5EFE0;--smoke:rgba(245,239,224,.38);
+}
+html{scroll-behavior:smooth;cursor:none;}
+/* Hide native cursor on interactive elements */
+a,button,input,select,textarea,label{cursor:none;}
+
+body{background:#231E18;color:#F5EFE0;font-family:'Jost',sans-serif;overflow-x:hidden;cursor:none;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:#C4954A44;border-radius:4px;}
+
+#vcursor{
+  position:fixed;width:12px;height:12px;background:#C4954A;
+  border-radius:50%;pointer-events:none;z-index:99999;top:-100px;left:-100px;
+  transition:width .18s ease,height .18s ease,background .18s ease;
+}
+#vcursor-ring{
+  position:fixed;width:38px;height:38px;
+  border:1.5px solid rgba(196,149,74,.8);border-radius:50%;
+  pointer-events:none;z-index:99998;top:-100px;left:-100px;
+  transition:width .22s ease,height .22s ease,border-color .22s ease;
+}
+#vcursor.h{width:22px;height:22px;background:rgba(196,149,74,.3);}
+#vcursor-ring.h{width:56px;height:56px;border-color:#C4954A;}
+#vcursor.c{width:6px;height:6px;}
+
+/* ── ANIMACIONES ── */
+@keyframes flicker{0%,100%{opacity:1;transform:scaleX(1) scaleY(1);}28%{opacity:.84;transform:scaleX(.9) scaleY(1.07);}55%{opacity:.92;transform:scaleX(1.08) scaleY(.94);}}
+@keyframes orbit{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes glow{0%,100%{opacity:.15;}50%{opacity:.38;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes shimmer{0%{background-position:-200% center;}100%{background-position:200% center;}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(184,137,46,.4);}70%{box-shadow:0 0 0 12px rgba(184,137,46,0);}}
+@keyframes slideIn{from{opacity:0;transform:translateX(100%);}to{opacity:1;transform:translateX(0);}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:translateY(0);}}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes shake{0%,100%{transform:translateX(0);}20%,60%{transform:translateX(-6px);}40%,80%{transform:translateX(6px);}}
+@keyframes confetti{0%{opacity:1;transform:translateY(0) rotate(0deg);}100%{opacity:0;transform:translateY(80px) rotate(360deg);}}
+@keyframes revealWidth{from{width:0;}to{width:100%;}}
+
+.flame{animation:flicker 2.8s ease-in-out infinite;}
+.orb{animation:orbit 50s linear infinite;transform-origin:50% 50%;}
+.glow-p{animation:glow 4s ease-in-out infinite;}
+.float-el{animation:float 5s ease-in-out infinite;}
+.bounce-el{animation:bounce 2s ease-in-out infinite;}
+
+/* ── NAVEGACIÓN ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  background:rgba(40,32,22,.95);backdrop-filter:blur(20px);
+  border-bottom:.5px solid var(--border);
+  padding:0 32px;display:flex;align-items:center;justify-content:space-between;
+  height:60px;transition:all .3s;
+}
+nav.scrolled{background:rgba(40,32,22,.98);box-shadow:0 2px 20px rgba(58,46,26,.08);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;letter-spacing:.26em;color:#F5EFE0;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:8px;}
+.nav-menu{display:flex;gap:28px;list-style:none;align-items:center;}
+.nav-menu a{font-size:9px;font-weight:400;letter-spacing:.36em;text-transform:uppercase;color:rgba(245,239,224,.45);text-decoration:none;transition:color .25s;}
+.nav-menu a:hover{color:var(--gold);}
+.nav-actions{display:flex;gap:10px;align-items:center;}
+.nav-btn{background:#C4954A;color:#1C1410;font-family:'Jost',sans-serif;font-size:9px;font-weight:400;letter-spacing:.34em;text-transform:uppercase;padding:9px 18px;border:none;border-radius:100px;transition:background .25s;text-decoration:none;}
+.nav-btn:hover{background:#D4A847;}
+.nav-btn.outline{background:transparent;border:1px solid rgba(196,149,74,.18);color:var(--gold);}
+.nav-btn.outline:hover{background:rgba(196,149,74,.1);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;}
+.hamburger span{width:22px;height:.5px;background:var(--forest);transition:all .3s;}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:80px 48px;gap:48px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:0;right:0;width:52%;height:100%;background:radial-gradient(ellipse 110% 70% at 50% -5%,rgba(196,149,74,.14),transparent 60%),rgba(28,20,16,1);clip-path:polygon(8% 0,100% 0,100% 100%,0% 100%);}
+.hero-left{position:relative;z-index:2;display:flex;flex-direction:column;gap:24px;animation:fadeUp .9s ease both;}
+.hero-eyebrow{font-size:9px;font-weight:400;letter-spacing:.7em;text-transform:uppercase;color:rgba(196,149,74,.65);display:flex;align-items:center;gap:10px;}
+.hero-eyebrow::before{content:'';width:26px;height:.5px;background:var(--gold);opacity:.65;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5.5vw,72px);font-weight:300;line-height:1.06;color:#F5EFE0;}
+.hero-title em{font-style:italic;background:linear-gradient(90deg,var(--gold) 0%,var(--gold3) 45%,var(--gold) 80%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 5s linear infinite;}
+.hero-desc{font-size:14px;font-weight:300;line-height:1.78;color:rgba(245,239,224,.45);max-width:400px;}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-p{background:#C4954A;color:#1C1410;font-family:'Jost',sans-serif;font-size:10px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;padding:13px 28px;border:none;border-radius:100px;transition:all .25s;text-decoration:none;display:inline-block;}
+.btn-p:hover{background:#D4A847;transform:translateY(-1px);}
+.btn-g{background:transparent;border:1px solid rgba(196,149,74,.18);color:var(--muted);font-family:'Jost',sans-serif;font-size:10px;font-weight:300;letter-spacing:.3em;text-transform:uppercase;padding:13px 24px;border-radius:100px;transition:all .25s;text-decoration:none;display:inline-block;}
+.btn-g:hover{border-color:#C4954A;color:#C4954A;}
+.hero-bono{background:linear-gradient(135deg,rgba(196,149,74,.12),rgba(196,149,74,.06));border:1px solid rgba(196,149,74,.18);border-radius:6px;padding:14px 18px;display:flex;align-items:center;gap:12px;max-width:360px;animation:pulse 2.5s ease infinite;}
+.bono-badge{background:var(--gold);color:var(--forest);font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:5px 10px;border-radius:100px;white-space:nowrap;}
+.bono-text{font-size:12px;font-weight:300;color:var(--ink2);line-height:1.45;}
+.hero-stats{display:flex;gap:28px;padding-top:6px;border-top:.5px solid var(--border);}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:#C4954A;}
+.stat-lbl{font-size:9px;font-weight:300;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,239,224,.28);margin-top:1px;}
+.hero-right{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;}
+
+/* ── MARQUEE ── */
+.marquee-wrap{background:#1e1a14;padding:12px 0;overflow:hidden;border-top:1px solid rgba(196,149,74,.08);border-bottom:1px solid rgba(196,149,74,.08);}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marquee 30s linear infinite;}
+.mq-item{font-size:9px;font-weight:300;letter-spacing:.4em;text-transform:uppercase;color:rgba(240,220,140,.55);padding:0 24px;white-space:nowrap;display:flex;align-items:center;gap:24px;}
+.mq-dot{width:3px;height:3px;border-radius:50%;background:var(--gold3);opacity:.5;flex-shrink:0;}
+
+/* ── SECCIONES ── */
+.section{padding:80px 48px;}
+.s-white{background:#2C2418;}
+.s-bg{background:#231E18;}
+.s-bg2{background:#2C2418;}
+.s-bg3{background:#352B1E;}
+.s-forest{background:var(--forest);}
+.s-cream{background:#2C2418;}
+.s-sage{background:#352B1E;}
+.eyebrow{font-size:9px;font-weight:400;letter-spacing:.55em;text-transform:uppercase;color:#C4954A;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.eyebrow::before{content:'';width:20px;height:.5px;background:var(--gold);opacity:.6;}
+.eyebrow.inv{color:var(--gold3);}
+.eyebrow.inv::before{background:var(--gold3);}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.2vw,44px);font-weight:300;line-height:1.12;margin-bottom:14px;}
+.sec-title.d{color:#F5EFE0;}
+.sec-title.l{color:var(--luna);}
+.sec-desc{font-size:14px;font-weight:300;line-height:1.75;max-width:500px;}
+.sec-desc.d{color:rgba(245,239,224,.45);}
+.sec-desc.l{color:rgba(240,232,200,.58);}
+
+/* ── BIENVENIDA KIT ── */
+.kit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;}
+.kit-card{border-radius:14px;background:#1e1a14;border:.5px solid var(--border2);border-radius:14px;padding:28px 22px;text-align:center;transition:all .3s;position:relative;overflow:hidden;}
+.kit-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--ac,var(--gold));transform:scaleX(0);transition:transform .3s;}
+.kit-card:hover::before{transform:scaleX(1);}
+.kit-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(58,46,26,.08);}
+.kit-icon{margin:0 auto 16px;width:52px;height:52px;border-radius:50%;border:1px solid rgba(196,149,74,.18);display:flex;align-items:center;justify-content:center;}
+.kit-title{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;color:#F5EFE0;margin-bottom:7px;}
+.kit-desc{font-size:12px;font-weight:300;color:var(--muted);line-height:1.65;}
+
+/* ── CREA TU FRAGANCIA ── */
+.mixer{background:#2C2418;border-radius:20px;padding:44px;border:1px solid rgba(196,149,74,.12);margin-top:40px;position:relative;overflow:hidden;}
+.mixer::before{content:'';position:absolute;right:-80px;top:50%;transform:translateY(-50%);width:320px;height:320px;border-radius:50%;border:.5px solid rgba(184,137,46,.1);}
+.mixer-title{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,2.8vw,36px);font-weight:300;color:var(--luna);margin-bottom:8px;}
+.mixer-sub{font-size:13px;font-weight:300;color:rgba(240,232,200,.5);margin-bottom:28px;}
+.mixer-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;z-index:1;}
+.mixer-step{background:rgba(240,232,200,.06);border:.5px solid rgba(184,137,46,.2);border-radius:4px;padding:20px 16px;}
+.mix-step-num{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:rgba(184,137,46,.3);line-height:1;margin-bottom:10px;}
+.mix-step-title{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:400;color:var(--gold3);margin-bottom:6px;}
+.mix-step-desc{font-size:11px;font-weight:300;color:rgba(240,232,200,.45);line-height:1.6;}
+.mixer-notes{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px;position:relative;z-index:1;}
+.note-pill{font-size:10px;font-weight:300;letter-spacing:.12em;padding:7px 14px;border:1px solid rgba(196,149,74,.25);color:#D4A847;border-radius:100px;transition:all .22s;background:transparent;}
+.note-pill:hover,.note-pill.selected{background:#C4954A;color:#1C1410;border-color:#C4954A;}
+.mixer-cta{margin-top:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:relative;z-index:1;}
+.mix-result{font-size:13px;font-weight:300;color:rgba(240,232,200,.55);font-style:italic;}
+
+/* ── PRODUCTOS ── */
+.prod-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:36px;flex-wrap:wrap;gap:16px;}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;}
+.ftab{font-size:9px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;padding:7px 14px;border:1px solid rgba(196,149,74,.18);color:var(--muted);background:transparent;border-radius:100px;transition:all .22s;}
+.ftab.active,.ftab:hover{border-color:#C4954A;color:#1C1410;background:#C4954A;font-weight:600;}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.pcard{background:#2C2418;border:.5px solid var(--border2);border-radius:18px;overflow:hidden;transition:all .3s;position:relative;}
+.pcard:hover{
+  transform:translateY(-6px) scale(1.01);
+  border-color:rgba(196,149,74,.55);
+  box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(196,149,74,.15),0 0 40px rgba(196,149,74,.08);
+}
+.pcard .pimg svg{transition:transform .4s cubic-bezier(.16,1,.3,1);}
+.pcard:hover .pimg svg{transform:scale(1.08) rotate(3deg);}
+.pcard::before{content:'';position:absolute;inset:0;border-radius:18px;opacity:0;transition:opacity .3s;
+  background:radial-gradient(ellipse at 50% 0%,rgba(196,149,74,.07),transparent 70%);pointer-events:none;z-index:0;}
+.pcard:hover::before{opacity:1;}
+.pcard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--ac,var(--gold));transform:scaleX(0);transition:transform .3s;}
+.pcard:hover::after{transform:scaleX(1);}
+.pimg{height:200px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background-image:radial-gradient(ellipse 60% 60% at 50% 100%,rgba(196,149,74,.07),transparent);}
+.pbadge{position:absolute;top:10px;right:10px;font-size:8px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:4px 9px;border-radius:100px;}
+.badge-new{background:var(--forest);color:var(--gpale);}
+.badge-pop{background:rgba(184,137,46,.14);color:var(--gold);border:1px solid rgba(196,149,74,.18);}
+.pbody{padding:14px 13px 16px;}
+.pnum{font-size:9px;font-weight:300;letter-spacing:.18em;color:var(--muted2);margin-bottom:3px;}
+.pname{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:400;color:#F5EFE0;line-height:1.3;margin-bottom:4px;}
+.pnotes{font-size:10px;font-weight:300;color:var(--muted2);margin-bottom:11px;}
+.pfooter{display:flex;align-items:center;justify-content:space-between;}
+.pprice{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:300;color:var(--gold);}
+.padd{width:28px;height:28px;border:1px solid rgba(196,149,74,.18);background:transparent;color:var(--gold);font-size:18px;border-radius:100px;transition:all .2s;display:flex;align-items:center;justify-content:center;}
+.padd:hover{background:var(--forest);color:var(--gpale);}
+
+/* ── EXPERIENCIAS ── */
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;}
+.exp-card{border-radius:18px;overflow:hidden;border:1px solid rgba(196,149,74,.1);transition:all .3s;}
+.exp-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(58,46,26,.1);}
+.exp-img{height:160px;display:flex;align-items:center;justify-content:center;position:relative;}
+.exp-body{padding:18px 16px 20px;background:#2C2418;}
+.exp-tag{font-size:8px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;padding:4px 10px;border-radius:10px;display:inline-block;margin-bottom:10px;}
+.exp-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;color:var(--forest);margin-bottom:6px;}
+.exp-desc{font-size:12px;font-weight:300;color:var(--muted);line-height:1.65;margin-bottom:12px;}
+.exp-price{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:300;color:var(--gold);}
+
+/* ── REGISTRO / LOGIN ── */
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:520px;}
+.auth-left{background:#2C2418;padding:60px 48px;border-right:1px solid rgba(196,149,74,.1);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;}
+.auth-left::before{content:'';position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:300px;height:300px;border-radius:50%;border:.5px solid rgba(184,137,46,.1);}
+.auth-right{background:#352B1E;padding:60px 48px;display:flex;flex-direction:column;justify-content:center;}
+.auth-title{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,36px);font-weight:300;margin-bottom:8px;}
+.auth-sub{font-size:13px;font-weight:300;margin-bottom:28px;}
+.form-group{margin-bottom:16px;}
+.form-label{font-size:9px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px;}
+.form-input{width:100%;background:#352B1E;border:1px solid rgba(196,149,74,.18);color:var(--ink);font-family:'Jost',sans-serif;font-size:13px;font-weight:300;padding:11px 14px;outline:none;border-radius:100px;transition:border-color .25s;}
+.form-input:focus{border-color:var(--gold);}
+.form-input::placeholder{color:var(--muted2);}
+.bonos-list{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+.bono-item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:rgba(196,149,74,.05);border:1px solid rgba(196,149,74,.15);border-radius:10px;}
+.bono-emoji{font-size:18px;flex-shrink:0;margin-top:1px;}
+.bono-name{font-size:12px;font-weight:400;color:var(--gold3);margin-bottom:2px;}
+.bono-detail{font-size:11px;font-weight:300;color:rgba(240,232,200,.5);}
+.tab-btns{display:flex;gap:0;margin-bottom:24px;border:1px solid rgba(196,149,74,.18);border-radius:18px;overflow:hidden;}
+.tab-btn{flex:1;padding:10px;font-family:'Jost',sans-serif;font-size:10px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;background:transparent;border:none;color:var(--muted);transition:all .22s;}
+.tab-btn.active{background:#C4954A;color:#1C1410;font-weight:600;}
+
+/* ── COMUNIDAD / COMENTARIOS ── */
+.community-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px;}
+.comm-box{background:#2C2418;border:.5px solid var(--border2);border-radius:6px;padding:24px;}
+.comm-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--forest);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.comm-title svg{flex-shrink:0;}
+.textarea{width:100%;background:#2a2218;border:1px solid rgba(196,149,74,.18);color:#F5EFE0;font-family:'Jost',sans-serif;font-size:13px;font-weight:300;padding:11px 14px;outline:none;border-radius:100px;resize:vertical;min-height:90px;transition:border-color .25s;}
+.textarea:focus{border-color:var(--gold);}
+.textarea::placeholder{color:var(--muted2);}
+.comments-list{display:flex;flex-direction:column;gap:12px;margin-top:16px;max-height:280px;overflow-y:auto;}
+.comment-item{padding:12px 14px;background:#352B1E;border-radius:4px;border-left:2px solid var(--gold);}
+.c-author{font-size:10px;font-weight:500;color:var(--forest);letter-spacing:.1em;margin-bottom:3px;}
+.c-text{font-size:12px;font-weight:300;color:var(--muted);line-height:1.55;}
+.c-date{font-size:9px;color:var(--muted2);margin-top:4px;}
+.stars-select{display:flex;gap:4px;margin-bottom:12px;}
+.star-btn{font-size:20px;color:var(--muted2);transition:color .15s;background:none;border:none;}
+.star-btn.active,.star-btn:hover{color:#D4A847;}
+.faq-list{margin-top:20px;display:flex;flex-direction:column;gap:0;}
+.faq-item{border-bottom:.5px solid var(--border2);}
+.faq-q{width:100%;text-align:left;padding:14px 0;font-family:'Jost',sans-serif;font-size:13px;font-weight:400;color:#F5EFE0;background:none;border:none;display:flex;justify-content:space-between;align-items:center;}
+.faq-icon{font-size:18px;color:var(--gold);transition:transform .3s;font-family:sans-serif;}
+.faq-a{font-size:13px;font-weight:300;color:var(--muted);line-height:1.7;padding:0 0 14px;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;}
+.faq-a.open{max-height:200px;}
+
+/* ── SUGERENCIAS ── */
+.suggest-box{background:#352B1E;border:.5px solid var(--border2);border-radius:6px;padding:28px;margin-top:20px;}
+.suggest-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--forest);margin-bottom:8px;}
+.suggest-sub{font-size:12px;font-weight:300;color:var(--muted);margin-bottom:16px;}
+.suggest-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.stag{font-size:9px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;padding:6px 12px;border:1px solid rgba(196,149,74,.18);color:var(--muted);border-radius:20px;transition:all .22s;background:transparent;}
+.stag:hover,.stag.sel{border-color:#C4954A;color:#C4954A;background:rgba(196,149,74,.07);}
+
+/* ── PANEL DE CONTROL ── */
+.panel-overlay{position:fixed;inset:0;background:rgba(13,12,9,.7);z-index:800;display:none;backdrop-filter:blur(4px);}
+.panel-overlay.open{display:flex;align-items:flex-start;justify-content:flex-end;}
+.panel{width:420px;height:100vh;background:#2C2418;overflow-y:auto;padding:32px 28px;border-left:1px solid rgba(196,149,74,.12);animation:slideIn .35s ease;}
+.panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;border-bottom:.5px solid rgba(184,137,46,.2);padding-bottom:16px;}
+.panel-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--luna);}
+.panel-close{background:none;border:none;color:rgba(240,232,200,.5);font-size:22px;transition:color .2s;}
+.panel-close:hover{color:var(--gold3);}
+.panel-section{margin-bottom:28px;}
+.panel-section-title{font-size:9px;font-weight:500;letter-spacing:.38em;text-transform:uppercase;color:rgba(184,137,46,.65);margin-bottom:14px;padding-bottom:8px;border-bottom:.5px solid rgba(184,137,46,.1);}
+.panel-input{width:100%;background:rgba(196,149,74,.06);border:1px solid rgba(196,149,74,.2);color:#F5EFE0;font-family:'Jost',sans-serif;font-size:13px;font-weight:300;padding:10px 13px;outline:none;border-radius:100px;transition:border-color .25s;margin-bottom:10px;}
+.panel-input:focus{border-color:var(--gold3);}
+.panel-input::placeholder{color:rgba(240,232,200,.3);}
+.panel-btn{width:100%;background:#C4954A;color:#1C1410;font-family:'Jost',sans-serif;font-size:10px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;padding:11px;border:none;border-radius:100px;transition:background .25s;margin-top:6px;}
+.panel-btn:hover{background:var(--gold3);}
+.panel-btn.outline{background:transparent;border:.5px solid rgba(184,137,46,.4);color:var(--gold2);}
+.panel-btn.outline:hover{background:rgba(184,137,46,.12);}
+.panel-label{font-size:9px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:rgba(240,232,200,.45);display:block;margin-bottom:7px;}
+.esencia-list{display:flex;flex-direction:column;gap:8px;max-height:200px;overflow-y:auto;}
+.esencia-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:rgba(196,149,74,.04);border:1px solid rgba(196,149,74,.12);border-radius:3px;}
+.esencia-name{font-size:12px;font-weight:300;color:var(--luna);}
+.esencia-del{background:none;border:none;color:rgba(240,100,100,.6);font-size:16px;transition:color .2s;}
+.esencia-del:hover{color:rgba(240,100,100,.9);}
+.panel-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+.pstat{background:rgba(196,149,74,.06);border:.5px solid rgba(196,149,74,.15);border-radius:4px;padding:12px;text-align:center;}
+.pstat-num{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--gold3);}
+.pstat-lbl{font-size:9px;font-weight:300;letter-spacing:.15em;text-transform:uppercase;color:rgba(240,232,200,.4);}
+
+/* ── NEWSLETTER ── */
+.newsletter{padding:72px 48px;background:var(--bg2);text-align:center;border-top:.5px solid var(--border2);}
+.nl-form{display:flex;max-width:440px;margin:24px auto 0;}
+.nl-input{flex:1;background:#352B1E;border:1px solid rgba(196,149,74,.18);border-right:none;color:var(--ink);font-family:'Jost',sans-serif;font-size:12px;font-weight:300;padding:12px 16px;outline:none;border-radius:2px 0 0 2px;transition:border-color .25s;}
+.nl-input:focus{border-color:var(--gold);}
+.nl-input::placeholder{color:var(--muted2);}
+.nl-btn{background:var(--forest);border:none;color:var(--gpale);font-family:'Jost',sans-serif;font-size:9px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;padding:12px 20px;border-radius:0 2px 2px 0;transition:background .25s;}
+.nl-btn:hover{background:var(--moss);}
+
+/* ── FOOTER ── */
+footer{background:#1C1410;padding:56px 48px 24px;border-top:1px solid rgba(196,149,74,.1);}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:.5px solid rgba(184,137,46,.14);margin-bottom:24px;}
+.fbrand{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;letter-spacing:.22em;color:#D4A847;text-transform:uppercase;margin-bottom:4px;}
+.fsub{font-size:9px;font-weight:300;letter-spacing:.4em;color:rgba(184,137,46,.45);text-transform:uppercase;margin-bottom:12px;}
+.fdesc{font-size:12px;font-weight:300;line-height:1.68;color:rgba(240,220,140,.35);max-width:250px;}
+.fcol-title{font-size:10px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:rgba(240,232,200,.42);margin-bottom:16px;}
+.flinks{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.flinks a{font-size:12px;font-weight:300;color:rgba(240,220,140,.35);text-decoration:none;transition:color .25s;}
+.flinks a:hover{color:var(--gold3);}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.fcopy{font-size:10px;font-weight:300;letter-spacing:.1em;color:rgba(255,255,255,.16);}
+.fsocials{display:flex;gap:14px;}
+.fsocial{font-size:9px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:rgba(240,220,140,.28);text-decoration:none;transition:color .25s;}
+.fsocial:hover{color:var(--gold3);}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:24px;right:24px;z-index:1000;background:var(--forest);border:.5px solid rgba(184,137,46,.4);color:var(--luna);font-family:'Jost',sans-serif;font-size:12px;font-weight:300;padding:12px 18px;border-radius:3px;transform:translateY(16px);opacity:0;transition:all .3s cubic-bezier(.16,1,.3,1);}
+
+/* ── CONFETTI ── */
+.confetti-piece{position:fixed;width:8px;height:8px;pointer-events:none;z-index:2000;animation:confetti .8s ease forwards;}
+
+/* ── BONO MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(13,12,9,.75);z-index:700;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.modal-overlay.open{display:flex;}
+.modal{background:#2C2418;border-radius:20px;padding:40px;max-width:480px;width:90%;position:relative;animation:slideDown .35s ease;}
+.modal-close{position:absolute;top:14px;right:14px;background:none;border:none;font-size:20px;color:var(--muted);transition:color .2s;}
+.modal-close:hover{color:var(--gold);}
+.coupon-box{background:#2C2418;border-radius:12px;padding:18px 20px;text-align:center;margin:20px 0;border:1px dashed rgba(184,137,46,.4);}
+.coupon-code{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--gold3);letter-spacing:.18em;}
+.coupon-lbl{font-size:10px;font-weight:300;letter-spacing:.28em;text-transform:uppercase;color:rgba(240,232,200,.45);margin-top:4px;}
+
+/* ── CTA BANNER ── */
+.cta-banner{background:#2C2418;padding:68px 48px;border-top:1px solid rgba(196,149,74,.1);border-bottom:1px solid rgba(196,149,74,.1);display:flex;align-items:center;justify-content:space-between;gap:32px;position:relative;overflow:hidden;flex-wrap:wrap;}
+.cta-banner::before{content:'';position:absolute;right:-60px;top:50%;transform:translateY(-50%);width:300px;height:300px;border-radius:50%;border:.5px solid rgba(184,137,46,.1);}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,2.8vw,38px);font-weight:300;color:var(--luna);line-height:1.2;margin-bottom:8px;}
+.cta-sub{font-size:13px;font-weight:300;color:rgba(240,232,200,.5);}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:80px 24px 52px;}.hero::before{display:none;}.hero-right{display:none;}
+  .kit-grid,.exp-grid{grid-template-columns:repeat(2,1fr);}
+  .prod-grid{grid-template-columns:repeat(2,1fr);}
+  .mixer-steps{grid-template-columns:repeat(2,1fr);}
+  .community-grid{grid-template-columns:1fr;}
+  .auth-grid{grid-template-columns:1fr;}
+  .auth-left{display:none;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .section{padding:60px 24px;}
+  .cta-banner{padding:48px 24px;}
+  nav{padding:0 20px;}
+  .nav-menu{display:none;}
+  .hamburger{display:flex;}
+  .panel{width:100%;}
+  #aluna-chat {width:calc(100vw - 32px); left:16px; bottom:88px; height:60vh;}
+}
+@media(max-width:600px){
+  .kit-grid,.exp-grid,.prod-grid,.mixer-steps{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-actions{flex-direction:column;}
+  .hero-stats{gap:16px;}
+  .community-grid{grid-template-columns:1fr;}
+  #aluna-chat {width:100vw; height:100vh; left:0; bottom:0; border-radius:0; border:none; z-index:999; max-height:100vh; max-width:100vw;}
+  #aluna-btn {bottom:16px; left:16px; width:48px; height:48px; z-index:400;}
+}
+
+/* ── MOBILE MENU ── */
+.mobile-menu{position:fixed;top:60px;left:0;right:0;background:rgba(247,243,236,.98);z-index:499;padding:20px;display:none;flex-direction:column;gap:0;border-bottom:.5px solid var(--border);backdrop-filter:blur(14px);}
+.mobile-menu.open{display:flex;animation:slideDown .25s ease;}
+.mobile-menu a{font-size:12px;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:14px 0;border-bottom:.5px solid var(--border2);}
+.mobile-menu a:hover{color:var(--gold);}
+
+/* ── REVEAL ANIM ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── ALUNA AI CHAT ── */
+#aluna-btn {position:fixed; bottom:24px; left:24px; z-index:900; width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg, #C4954A, #D4A847); display:flex; align-items:center; justify-content:center; box-shadow:0 6px 24px rgba(196,149,74,.3); cursor:none; transition:transform .3s cubic-bezier(.16,1,.3,1);}
+#aluna-btn:hover {transform:scale(1.1) translateY(-4px);}
+#aluna-chat {position:fixed; bottom:94px; left:24px; z-index:900; width:360px; height:520px; max-height:calc(100vh - 120px); max-width:calc(100vw - 48px); background:var(--bg2); border:1px solid rgba(196,149,74,.2); border-radius:18px; display:none; flex-direction:column; overflow:hidden; box-shadow:0 14px 40px rgba(13,10,8,.6); animation:slideUp .3s cubic-bezier(.16,1,.3,1);}
+.aluna-hdr {background:var(--bg3); padding:16px; border-bottom:1px solid rgba(196,149,74,.1); display:flex; align-items:center; justify-content:space-between; flex-shrink:0;}
+.aluna-hdr-info {display:flex; align-items:center; gap:12px;}
+.aluna-avatar {width:38px; height:38px; border-radius:50%; background:#1E3328; border:1px solid rgba(196,149,74,.4); display:flex; align-items:center; justify-content:center; font-size:18px;}
+.aluna-name {font-family:'Cormorant Garamond',serif; font-size:20px; color:#F5EFE0; line-height:1;margin-bottom:3px;}
+.aluna-status {font-size:9px; color:rgba(245,239,224,.5); letter-spacing:.1em; text-transform:uppercase; display:flex; align-items:center; gap:5px;}
+.aluna-status::before {content:''; width:6px; height:6px; background:#C4954A; border-radius:50%; display:inline-block; animation:flicker 2s infinite;}
+.aluna-close {background:none; border:none; color:var(--muted); font-size:22px; cursor:none; transition:color .2s; padding:4px;}
+.aluna-close:hover {color:#C4954A;}
+.aluna-msgs {flex:1; padding:16px 20px; overflow-y:auto; display:flex; flex-direction:column; gap:14px; scroll-behavior:smooth;}
+.msg-bubble {max-width:85%; padding:12px 16px; font-size:13px; font-weight:300; line-height:1.55; border-radius:16px;}
+.msg-aluna {background:rgba(196,149,74,.08); color:rgba(245,239,224,.9); border:1px solid rgba(196,149,74,.15); border-bottom-left-radius:4px; align-self:flex-start;}
+.msg-user {background:#C4954A; color:#1C1410; border-bottom-right-radius:4px; align-self:flex-end;}
+.aluna-input-area {padding:14px; background:var(--bg3); border-top:1px solid rgba(196,149,74,.1); display:flex; gap:10px; flex-shrink:0;}
+.aluna-input {flex:1; background:var(--bg2); border:1px solid rgba(196,149,74,.15); border-radius:100px; padding:12px 18px; color:#F5EFE0; font-family:'Jost',sans-serif; font-size:13px; font-weight:300; outline:none; transition:border-color .2s;}
+.aluna-input:focus {border-color:#C4954A;}
+.aluna-input::placeholder {color:rgba(245,239,224,.3);}
+.aluna-send {background:#C4954A; border:none; width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:none; transition:transform .2s;}
+.aluna-send:hover {transform:scale(1.08);}
+.aluna-typing {display:none; padding:14px 18px; background:rgba(196,149,74,.05); border-radius:16px; border-bottom-left-radius:4px; align-self:flex-start;}
+.dot-flashing {position:relative; width:4px; height:4px; border-radius:2px; background-color:#C4954A; animation:dot-flashing 1.5s infinite linear alternate; animation-delay:.5s; margin:0 12px;}
+.dot-flashing::before, .dot-flashing::after {content:''; display:inline-block; position:absolute; top:0; width:4px; height:4px; border-radius:2px; background-color:#C4954A; animation:dot-flashing 1.5s infinite linear alternate;}
+.dot-flashing::before {left:-10px; animation-delay:0s;}
+.dot-flashing::after {left:10px; animation-delay:1s;}
+@keyframes dot-flashing {0%{background-color:#C4954A;} 50%,100%{background-color:rgba(196,149,74,.2);}}
+</style>
+</head>
+<body>
+
+<div id="vcursor"></div>
+<div id="vcursor-ring"></div>
+<script>
+// CURSOR — script independiente para que no dependa de otros
+!function(){
+  var d=document.getElementById('vcursor');
+  var r=document.getElementById('vcursor-ring');
+  if(!d||!r)return;
+  var mx=-200,my=-200,rx=-200,ry=-200;
+  document.addEventListener('mousemove',function(e){
+    mx=e.clientX; my=e.clientY;
+    d.style.left=(mx-6)+'px';
+    d.style.top=(my-6)+'px';
+  },{passive:true});
+  !function loop(){
+    rx+=(mx-rx)*.13; ry+=(my-ry)*.13;
+    r.style.left=(rx-19)+'px';
+    r.style.top=(ry-19)+'px';
+    requestAnimationFrame(loop);
+  }();
+  document.addEventListener('mousedown',function(){d.classList.add('c');r.classList.add('c');});
+  document.addEventListener('mouseup',function(){d.classList.remove('c');r.classList.remove('c');});
+  document.addEventListener('mouseover',function(e){
+    if(e.target&&e.target.closest&&e.target.closest('a,button,[onclick],.filt-tip-wrap')){
+      d.classList.add('h');r.classList.add('h');
+    }
+  });
+  document.addEventListener('mouseout',function(e){
+    if(e.target&&e.target.closest&&e.target.closest('a,button,[onclick],.filt-tip-wrap')){
+      d.classList.remove('h');r.classList.remove('h');
+    }
+  });
+
+/* ── TOOLTIP ESTILOS CSS ADICIONALES (inyectados dinámicamente o aquí directos) ── */
+var style=document.createElement('style');
+style.innerHTML=`.filt-tip-wrap{position:relative;display:inline-block;} .filt-tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(5px);width:200px;background:#1C1410;border:1px solid rgba(196,149,74,.3);color:rgba(245,239,224,.85);font-size:10px;font-weight:300;line-height:1.5;padding:10px 14px;border-radius:6px;display:none;z-index:10;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.6);opacity:0;transition:all .3s;} .filt-tip-wrap:hover .filt-tip{display:block;opacity:1;transform:translateX(-50%) translateY(0); pointer-events:none;}`;
+document.head.appendChild(style);
+
+}();
+</script>
+
+
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <svg width="18" height="22" viewBox="0 0 160 188" fill="none">
+      <circle cx="80" cy="84" r="54" stroke="#1E3328" stroke-width="1.2" opacity=".4" fill="none"/>
+      <rect x="67" y="42" width="26" height="32" rx="3" fill="#B8892E" opacity=".8"/>
+      <line x1="80" y1="42" x2="80" y2="35" stroke="#7A5008" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M80 35 C76.5 23 77 10 80 -2 C83 10 83.5 23 80 35Z" fill="#C9A040" opacity=".9"/>
+      <circle cx="80" cy="-1" r="3" fill="#DDB95A" opacity=".85"/>
+      <path d="M18 84 L80 172 L142 84" stroke="#1E3328" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <line x1="4" y1="84" x2="30" y2="84" stroke="#1E3328" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+      <line x1="130" y1="84" x2="156" y2="84" stroke="#1E3328" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+    </svg>
+    Velunisa
+  </a>
+  <ul class="nav-menu">
+    <li><a href="#coleccion">Colección</a></li>
+    <li><a href="#crea">Crea tu aroma</a></li>
+    <li><a href="#experiencias">Experiencias</a></li>
+    <li><a href="#comunidad">Comunidad</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-btn outline" onclick="openPanel()" title="Clave requerida" style="font-size:8px;padding:8px 14px;">⚙ Panel</button>
+    <a href="/admin" style="text-decoration:none;padding:7px 14px;border:1px solid rgba(196,149,74,.2);border-radius:100px;color:rgba(196,149,74,.6);font-family:'Jost',sans-serif;font-size:9px;letter-spacing:.25em;text-transform:uppercase;transition:all .25s;" onmouseover="this.style.color='#C4954A';this.style.borderColor='#C4954A'" onmouseout="this.style.color='rgba(196,149,74,.6)';this.style.borderColor='rgba(196,149,74,.2)'">Admin</a>
+    <button onclick="openCart()" style="position:relative;background:transparent;border:1px solid rgba(196,149,74,.25);color:#C4954A;font-family:'Jost',sans-serif;font-size:11px;padding:8px 14px;border-radius:100px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;" onmouseover="this.style.background='rgba(196,149,74,.1)'" onmouseout="this.style.background='transparent'">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0" stroke="#C4954A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="cartCountNav" style="display:none;background:#C4954A;color:#1C1410;font-size:8px;font-weight:700;width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;margin-left:2px;">0</span>
+    </button>
+    <a href="#registro" class="nav-btn" style="font-size:8px;padding:8px 16px;">Unirme</a>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#coleccion" onclick="toggleMobile()">Colección</a>
+  <a href="#crea" onclick="toggleMobile()">Crea tu aroma</a>
+  <a href="#experiencias" onclick="toggleMobile()">Experiencias</a>
+  <a href="#comunidad" onclick="toggleMobile()">Comunidad</a>
+  <a href="#registro" onclick="toggleMobile()">Unirme</a>
+  <a href="#" onclick="openPanel();toggleMobile()" >Panel de control ⚙ 🔐</a>
+</div>
+
+
+<!-- BARRA REDES SOCIALES FLOTANTE -->
+<div id="socialBar" style="position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:400;display:flex;flex-direction:column;gap:8px;">
+  <a href="https://instagram.com/velunisa.ec" target="_blank" id="ig-btn" style="width:42px;height:42px;border-radius:50%;background:rgba(44,36,24,.9);border:1px solid rgba(196,149,74,.2);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all .3s;backdrop-filter:blur(8px);" title="Instagram" onmouseover="this.style.background='rgba(196,149,74,.25)';this.style.borderColor='#C4954A';this.style.transform='scale(1.12)'" onmouseout="this.style.background='rgba(44,36,24,.9)';this.style.borderColor='rgba(196,149,74,.2)';this.style.transform='scale(1)'">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" stroke="#C4954A" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="#C4954A" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="#C4954A"/></svg>
+  </a>
+  <a href="https://wa.me/593999999999?text=Hola%20Velunisa%2C%20quiero%20conocer%20sus%20aromas" target="_blank" style="width:42px;height:42px;border-radius:50%;background:rgba(44,36,24,.9);border:1px solid rgba(196,149,74,.2);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all .3s;backdrop-filter:blur(8px);" title="WhatsApp" onmouseover="this.style.background='rgba(37,211,102,.2)';this.style.borderColor='#25D366';this.style.transform='scale(1.12)'" onmouseout="this.style.background='rgba(44,36,24,.9)';this.style.borderColor='rgba(196,149,74,.2)';this.style.transform='scale(1)'">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke="#25D366" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <a href="https://tiktok.com/@velunisa" target="_blank" style="width:42px;height:42px;border-radius:50%;background:rgba(44,36,24,.9);border:1px solid rgba(196,149,74,.2);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all .3s;backdrop-filter:blur(8px);" title="TikTok" onmouseover="this.style.background='rgba(255,0,80,.18)';this.style.borderColor='#ff0050';this.style.transform='scale(1.12)'" onmouseout="this.style.background='rgba(44,36,24,.9)';this.style.borderColor='rgba(196,149,74,.2)';this.style.transform='scale(1)'">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="#C4954A"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.05a8.16 8.16 0 004.77 1.52V7.12a4.85 4.85 0 01-1-.43z"/></svg>
+  </a>
+  <a href="/cdn-cgi/l/email-protection#deb6b1b2bf9ea8bbb2abb0b7adbff0bdb1b3" style="width:42px;height:42px;border-radius:50%;background:rgba(44,36,24,.9);border:1px solid rgba(196,149,74,.2);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all .3s;backdrop-filter:blur(8px);" title="Email" onmouseover="this.style.background='rgba(196,149,74,.2)';this.style.borderColor='#C4954A';this.style.transform='scale(1.12)'" onmouseout="this.style.background='rgba(44,36,24,.9)';this.style.borderColor='rgba(196,149,74,.2)';this.style.transform='scale(1)'">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="#C4954A" stroke-width="1.5"/><polyline points="22,6 12,13 2,6" stroke="#C4954A" stroke-width="1.5"/></svg>
+  </a>
+</div>
+
+<!-- BOTON FLOTANTE WHATSAPP (bottom) -->
+<a href="https://wa.me/593999999999?text=Hola%20Velunisa%2C%20quiero%20hacer%20un%20pedido" target="_blank" style="position:fixed;bottom:24px;right:20px;z-index:400;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.35);transition:all .3s;animation:pulse 3s ease infinite;" title="Pedir por WhatsApp" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" fill="white"/></svg>
+</a>
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Wax Melts Artesanales · Quito, Ecuador</div>
+    <h1 class="hero-title">El aroma que<br><em>transforma</em><br>tu espacio</h1>
+    <p class="hero-desc">Wax melts de cera de soja 100% natural. Cada pieza es un ritual. Cada aroma, un espacio tuyo.</p>
+    <div class="hero-actions">
+      <a href="#coleccion" class="btn-p">Ver colección</a>
+      <a href="#crea" class="btn-g">Crea tu mezcla</a>
+      <a href="#registro" class="btn-g" onclick="openBonoModal()">🎁 Bono de bienvenida</a>
+    </div>
+    <div class="hero-bono" id="bonoBanner">
+      <span class="bono-badge" id="bonoHeroBadge">15% OFF</span>
+      <div class="bono-text" id="bonoHeroText">Primera compra · Regístrate y obtén tu código de descuento instantáneo + kit de bienvenida gratis</div>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num" id="counter1">0</div><div class="stat-lbl">Aromas únicos</div></div>
+      <div><div class="stat-num" id="counter2">0</div><div class="stat-lbl">Clientas felices</div></div>
+      <div><div class="stat-num">+8h</div><div class="stat-lbl">De fragancia</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="float-el">
+      <svg width="300" height="336" viewBox="0 0 160 188" fill="none">
+        <defs>
+          <linearGradient id="hvg" x1="18" y1="78" x2="142" y2="172" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#DDB95A"/><stop offset="40%" stop-color="#B8892E"/><stop offset="100%" stop-color="#C9A040"/>
+          </linearGradient>
+          <linearGradient id="hcg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#DDB95A"/><stop offset="55%" stop-color="#B8892E"/><stop offset="100%" stop-color="#7A5008"/>
+          </linearGradient>
+          <linearGradient id="hfg" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#B8892E"/><stop offset="55%" stop-color="#DDB95A"/><stop offset="100%" stop-color="#FFF0A0"/>
+          </linearGradient>
+        </defs>
+        <ellipse class="glow-p" cx="80" cy="84" rx="72" ry="72" fill="#B8892E" fill-opacity=".06"/>
+        <g class="orb"><circle cx="80" cy="84" r="68" stroke="#1E3328" stroke-width=".4" stroke-dasharray="1.5 7" opacity=".18"/></g>
+        <circle cx="80" cy="84" r="56" stroke="#1E3328" stroke-width="1.1" opacity=".32" fill="none"/>
+        <circle cx="28" cy="68" r="2.2" fill="#B8892E" opacity=".7"/>
+        <circle cx="22" cy="84" r="1.6" fill="#B8892E" opacity=".48"/>
+        <circle cx="28" cy="100" r="2" fill="#B8892E" opacity=".6"/>
+        <circle cx="132" cy="64" r="1.4" fill="#B8892E" opacity=".38"/>
+        <rect x="67" y="40" width="26" height="34" rx="3.5" fill="url(#hcg)"/>
+        <line x1="80" y1="40" x2="80" y2="33" stroke="#6A4008" stroke-width="1.6" stroke-linecap="round"/>
+        <g class="flame">
+          <path d="M76 33 C73.5 25 74 16 76 6 C76.8 14 76.5 23 76 33Z" fill="url(#hfg)" opacity=".82"/>
+          <path d="M84 33 C86.5 25 86 16 84 7 C83.2 14 83.5 23 84 33Z" fill="url(#hfg)" opacity=".82"/>
+          <path d="M80 33 C76.5 21 77 8 80 -4 C83 8 83.5 21 80 33Z" fill="url(#hfg)" opacity=".97"/>
+          <path d="M80 33 C78.2 23 78.8 12 80 2 C81.2 12 81.8 23 80 33Z" fill="#FFF0A0" opacity=".8"/>
+          <circle cx="80" cy="-3" r="4" fill="#FFF0A0" opacity=".94"/><circle cx="80" cy="-3" r="2" fill="#FFFFFF" opacity=".88"/>
+        </g>
+        <ellipse class="glow-p" cx="80" cy="18" rx="24" ry="16" fill="#B8892E" opacity=".08"/>
+        <path d="M18 84 L80 172 L142 84" stroke="url(#hvg)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M18 84 L80 172 L142 84" stroke="#FFF0A0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".11"/>
+        <line x1="4" y1="84" x2="30" y2="84" stroke="#B8892E" stroke-width="2.8" stroke-linecap="round" opacity=".9"/>
+        <line x1="8" y1="78" x2="8" y2="90" stroke="#B8892E" stroke-width="1.4" stroke-linecap="round" opacity=".52"/>
+        <line x1="130" y1="84" x2="156" y2="84" stroke="#B8892E" stroke-width="2.8" stroke-linecap="round" opacity=".9"/>
+        <line x1="152" y1="78" x2="152" y2="90" stroke="#B8892E" stroke-width="1.4" stroke-linecap="round" opacity=".52"/>
+        <rect x="77" y="124" width="6.5" height="6.5" rx=".8" transform="rotate(45 80.25 127.25)" fill="#C9A040" opacity=".65"/>
+        <circle cx="80" cy="172" r="4.8" fill="#C9A040" opacity=".92"/>
+        <circle cx="80" cy="172" r="2.2" fill="#FFF0A0"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="mq-item">Cera de Soja Natural<span class="mq-dot"></span></div>
+    <div class="mq-item">Fragancias Premium<span class="mq-dot"></span></div>
+    <div class="mq-item">Elaboración Artesanal<span class="mq-dot"></span></div>
+    <div class="mq-item">20 Aromas Únicos<span class="mq-dot"></span></div>
+    <div class="mq-item">Sin Parabenos<span class="mq-dot"></span></div>
+    <div class="mq-item">Cruelty Free<span class="mq-dot"></span></div>
+    <div class="mq-item">Hecho en Ecuador<span class="mq-dot"></span></div>
+    <div class="mq-item">Alchemy Aromas<span class="mq-dot"></span></div>
+    <div class="mq-item">Cera de Soja Natural<span class="mq-dot"></span></div>
+    <div class="mq-item">Fragancias Premium<span class="mq-dot"></span></div>
+    <div class="mq-item">Elaboración Artesanal<span class="mq-dot"></span></div>
+    <div class="mq-item">20 Aromas Únicos<span class="mq-dot"></span></div>
+    <div class="mq-item">Sin Parabenos<span class="mq-dot"></span></div>
+    <div class="mq-item">Cruelty Free<span class="mq-dot"></span></div>
+    <div class="mq-item">Hecho en Ecuador<span class="mq-dot"></span></div>
+    <div class="mq-item">Alchemy Aromas<span class="mq-dot"></span></div>
+  </div>
+</div>
+
+<!-- KIT DE BIENVENIDA -->
+<section class="section s-bg3 reveal" id="kit">
+  <div class="eyebrow">Kit de bienvenida</div>
+  <h2 class="sec-title d">Todo lo que necesitas<br>para empezar tu ritual</h2>
+  <p class="sec-desc d">Regístrate y recibe tu kit de bienvenida con tu primera compra.</p>
+  <div class="kit-grid">
+    <div class="kit-card" style="--ac:#B8892E">
+      <div class="kit-icon" style="border-color:rgba(184,137,46,.3)">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><rect x="8" y="10" width="12" height="14" rx="2" fill="#B8892E" opacity=".3" stroke="#B8892E" stroke-width=".6"/><path d="M14 10 C13 7 13.2 4 14 1 C14.8 4 15 7 14 10Z" fill="#C9A040" opacity=".85"/><circle cx="14" cy="1.5" r="2" fill="#DDB95A" opacity=".9"/></svg>
+      </div>
+      <div class="kit-title">Wax Melt de bienvenida</div>
+      <div class="kit-desc">Un wax melt de "Noche de Ámbar" gratis con tu primera compra. Para que tu ritual empiece desde el primer día.</div>
+    </div>
+    <div class="kit-card" style="--ac:#5C7A68">
+      <div class="kit-icon" style="border-color:rgba(92,122,104,.3)">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" stroke="#5C7A68" stroke-width=".6" opacity=".5" fill="none"/><path d="M14 6 C10 9 8 12 8 16 C8 20 10 23 14 24 C18 23 20 20 20 16 C20 12 18 9 14 6Z" fill="#5C7A68" opacity=".15"/><circle cx="14" cy="16" r="3.5" fill="#5C7A68" opacity=".4" stroke="#5C7A68" stroke-width=".5"/></svg>
+      </div>
+      <div class="kit-title">Guía de uso impresa</div>
+      <div class="kit-desc">Tu guía de rituales aromáticos: cómo usar, combinar y aprovechar al máximo cada wax melt.</div>
+    </div>
+    <div class="kit-card" style="--ac:#C9A040">
+      <div class="kit-icon" style="border-color:rgba(201,160,64,.3)">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><path d="M14 4 L16 11 L24 11 L18 15.5 L20 23 L14 18.5 L8 23 L10 15.5 L4 11 L12 11 Z" fill="#C9A040" opacity=".25" stroke="#C9A040" stroke-width=".7"/><circle cx="14" cy="14" r="3" fill="#C9A040" opacity=".5"/></svg>
+      </div>
+      <div class="kit-title">Código 15% de descuento</div>
+      <div class="kit-desc">Descuento exclusivo en tu primera compra. Válido por 30 días desde tu registro en Velunisa.</div>
+    </div>
+    <div class="kit-card" style="--ac:#8A7AAA">
+      <div class="kit-icon" style="border-color:rgba(138,122,170,.3)">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><rect x="6" y="8" width="16" height="14" rx="2" stroke="#8A7AAA" stroke-width=".6" fill="none" opacity=".5"/><path d="M10 8 L10 6 Q14 3 18 6 L18 8" stroke="#8A7AAA" stroke-width=".6" fill="none" opacity=".5"/><circle cx="14" cy="15" r="2.5" fill="#8A7AAA" opacity=".4"/></svg>
+      </div>
+      <div class="kit-title">Sorpresa aromática</div>
+      <div class="kit-desc">Un pequeño regalo aromático sorpresa incluido en cada pedido de bienvenida. Solo para nuevas clientas.</div>
+    </div>
+    <div class="kit-card" style="--ac:#C46060">
+      <div class="kit-icon" style="border-color:rgba(196,96,96,.3)">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><path d="M14 22 C8 18 4 14 4 10 C4 7 6 5 9 5 C11 5 13 6.5 14 8 C15 6.5 17 5 19 5 C22 5 24 7 24 10 C24 14 20 18 14 22Z" fill="#C46060" opacity=".25" stroke="#C46060" stroke-width=".7"/></svg>
+      </div>
+      <div class="kit-title">Acceso a la comunidad</div>
+      <div class="kit-desc">Entra al grupo privado de Velunisa. Comparte tus rituales, recibe tips y sé la primera en conocer nuevos lanzamientos.</div>
+    </div>
+    <div class="kit-card" style="--ac:#5A8AB0">
+      <div class="kit-icon" style="border-color:rgba(90,138,176,.3)">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="11" stroke="#5A8AB0" stroke-width=".6" opacity=".45" fill="none"/><circle cx="14" cy="6" r="2" fill="#5A8AB0" opacity=".6"/><circle cx="8" cy="18" r="2" fill="#5A8AB0" opacity=".45"/><circle cx="20" cy="18" r="2" fill="#5A8AB0" opacity=".45"/><circle cx="14" cy="14" r="2" fill="#5A8AB0" opacity=".35"/></svg>
+      </div>
+      <div class="kit-title">Puntos de fidelidad</div>
+      <div class="kit-desc">Gana puntos en cada compra y canjéalos por wax melts gratis, descuentos o acceso a colecciones exclusivas.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CREA TU FRAGANCIA -->
+<section class="section s-bg2 reveal" id="crea">
+  <div class="eyebrow">Taller aromático</div>
+  <h2 class="sec-title d">Crea tu fragancia<br>personalizada</h2>
+  <p class="sec-desc d">Elige tus notas favoritas y nosotras formulamos tu wax melt único.</p>
+  <div class="mixer">
+    <div class="mixer-title">Tu mezcla, tu identidad</div>
+    <div class="mixer-sub">Selecciona 2–4 notas aromáticas para crear tu blend exclusivo Velunisa</div>
+    <div class="mixer-steps">
+      <div class="mixer-step"><div class="mix-step-num">01</div><div class="mix-step-title">Notas de salida</div><div class="mix-step-desc">Lo que percibes primero. Las más ligeras y brillantes.</div></div>
+      <div class="mixer-step"><div class="mix-step-num">02</div><div class="mix-step-title">Notas de corazón</div><div class="mix-step-desc">El alma del aroma. Lo que permanece más tiempo.</div></div>
+      <div class="mixer-step"><div class="mix-step-num">03</div><div class="mix-step-title">Notas de fondo</div><div class="mix-step-desc">El ancla. La huella que deja en el espacio.</div></div>
+      <div class="mixer-step"><div class="mix-step-num">04</div><div class="mix-step-title">Tu blend listo</div><div class="mix-step-desc">Te lo formulamos y enviamos en 72 horas.</div></div>
+    </div>
+    <div style="margin-top:28px;position:relative;z-index:1">
+      <div style="font-size:10px;font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:rgba(184,137,46,.6);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
+        <span>Selecciona tus notas (máx. 4)</span>
+        <span style="font-size:11px; font-weight:300; color:#C4954A; cursor:pointer; text-decoration:underline; font-family:'Jost',sans-serif; text-transform:none; letter-spacing:0;" onclick="openDict()">📖 Abrir Diccionario Aromático</span>
+      </div>
+      <div class="mixer-notes" id="noteSelector">
+        <button class="note-pill" onclick="selectNote(this,'Vainilla')">Vainilla</button>
+        <button class="note-pill" onclick="selectNote(this,'Sándalo')">Sándalo</button>
+        <button class="note-pill" onclick="selectNote(this,'Lavanda')">Lavanda</button>
+        <button class="note-pill" onclick="selectNote(this,'Rosa')">Rosa</button>
+        <button class="note-pill" onclick="selectNote(this,'Cedro')">Cedro</button>
+        <button class="note-pill" onclick="selectNote(this,'Jazmín')">Jazmín</button>
+        <button class="note-pill" onclick="selectNote(this,'Ámbar')">Ámbar</button>
+        <button class="note-pill" onclick="selectNote(this,'Incienso')">Incienso</button>
+        <button class="note-pill" onclick="selectNote(this,'Pachulí')">Pachulí</button>
+        <button class="note-pill" onclick="selectNote(this,'Bergamota')">Bergamota</button>
+        <button class="note-pill" onclick="selectNote(this,'Mirra')">Mirra</button>
+        <button class="note-pill" onclick="selectNote(this,'Naranja')">Naranja</button>
+        <button class="note-pill" onclick="selectNote(this,'Vetiver')">Vetiver</button>
+        <button class="note-pill" onclick="selectNote(this,'Limón')">Limón</button>
+        <button class="note-pill" onclick="selectNote(this,'Copal')">Copal</button>
+        <button class="note-pill" onclick="selectNote(this,'Azafrán')">Azafrán</button>
+      </div>
+      <div id="mixResult" style="display:none;margin-top:16px;padding:14px 18px;background:rgba(240,232,200,.08);border:.5px solid rgba(184,137,46,.3);border-radius:4px;">
+        <div style="font-size:10px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;color:rgba(184,137,46,.6);margin-bottom:6px">Tu blend personalizado</div>
+        <div id="mixResultText" style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;color:var(--luna)"></div>
+      </div>
+    </div>
+    <div class="mixer-cta">
+      <button class="btn-p" onclick="orderMix()">Pedir mi blend personalizado — $12.00</button>
+      <button class="btn-g" onclick="clearMix()" style="border-color:rgba(240,232,200,.2);color:rgba(240,232,200,.45)">Limpiar selección</button>
+    </div>
+  </div>
+</section>
+
+<!-- COLECCIÓN -->
+<section class="section s-bg reveal" id="coleccion">
+  <div class="prod-header">
+    <div>
+      <div class="eyebrow">Colección Alchemy Aromas</div>
+      <h2 class="sec-title d">20 espacios de aroma</h2>
+    </div>
+    <div class="filter-row">
+      <button class="ftab active" onclick="filter('all',this)">Todos</button>
+      <div class="filt-tip-wrap">
+        <button class="ftab" onclick="filter('calido',this)">Cálidos</button>
+        <div class="filt-tip">🔥 Ideales para la noche, ambientes íntimos, sensuales o muy acogedores.</div>
+      </div>
+      <div class="filt-tip-wrap">
+        <button class="ftab" onclick="filter('fresco',this)">Frescos</button>
+        <div class="filt-tip">🍃 Limpian la energía del espacio. Perfectos para las mañanas y concentración.</div>
+      </div>
+      <div class="filt-tip-wrap">
+        <button class="ftab" onclick="filter('mistico',this)">Místicos</button>
+        <div class="filt-tip">🔮 Aromas profundos para rituales de meditación, yoga y conexión personal.</div>
+      </div>
+      <div class="filt-tip-wrap">
+        <button class="ftab" onclick="filter('floral',this)">Florales</button>
+        <div class="filt-tip">🌸 Para un ambiente romántico, primaveral y lleno de dulzura.</div>
+      </div>
+    </div>
+  </div>
+  <div class="prod-grid" id="prodGrid"></div>
+</section>
+
+<!-- EXPERIENCIAS -->
+<section class="section s-cream reveal" id="experiencias">
+  <div class="eyebrow">Experiencias Velunisa</div>
+  <h2 class="sec-title d">Vive el ritual<br>de cerca</h2>
+  <p class="sec-desc d">Más que productos: experiencias que transforman tu relación con el aroma.</p>
+  <div class="exp-grid">
+    <div class="exp-card">
+      <div class="exp-img" style="background:#1E3328">
+        <svg width="80" height="90" viewBox="0 0 160 188" fill="none">
+          <circle cx="80" cy="84" r="54" stroke="#B8892E" stroke-width="1" opacity=".5" fill="none"/>
+          <circle cx="28" cy="70" r="2" fill="#B8892E" opacity=".75"/><circle cx="22" cy="86" r="1.5" fill="#B8892E" opacity=".5"/><circle cx="28" cy="102" r="1.8" fill="#B8892E" opacity=".6"/>
+          <rect x="67" y="42" width="26" height="32" rx="3" fill="#B8892E" opacity=".85"/>
+          <line x1="80" y1="42" x2="80" y2="35" stroke="#7A5008" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M80 35 C76.5 22 77 9 80 -2 C83 9 83.5 22 80 35Z" fill="#DDB95A" opacity=".9"/><circle cx="80" cy="-1" r="3.5" fill="#FFF0A0" opacity=".88"/>
+          <path d="M18 84 L80 172 L142 84" stroke="#B8892E" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <line x1="4" y1="84" x2="30" y2="84" stroke="#B8892E" stroke-width="2.2" stroke-linecap="round"/><line x1="130" y1="84" x2="156" y2="84" stroke="#B8892E" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="80" cy="172" r="3.8" fill="#C9A040" opacity=".9"/><circle cx="80" cy="172" r="1.7" fill="#FFF0A0"/>
+        </svg>
+      </div>
+      <div class="exp-body">
+        <span class="exp-tag" style="background:rgba(30,51,40,.1);color:#1E3328">Taller presencial</span>
+        <div class="exp-title">Taller de blending aromático</div>
+        <div class="exp-desc">Aprende a crear tus propias mezclas de wax melts con guía experta. 2 horas, máximo 8 personas. Llevas a casa 3 wax melts hechos por ti.</div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div class="exp-price">$35 / persona</div>
+          <button class="btn-p" style="font-size:9px;padding:9px 16px" onclick="showToast('✓ Cupo reservado · Te contactaremos pronto')">Reservar</button>
+        </div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-img" style="background:#2D4A38">
+        <svg width="100" height="80" viewBox="0 0 200 120" fill="none">
+          <rect x="20" y="20" width="160" height="80" rx="6" fill="none" stroke="#B8892E" stroke-width=".7" opacity=".4"/>
+          <rect x="30" y="35" width="40" height="50" rx="4" fill="#B8892E" opacity=".35"/>
+          <rect x="80" y="40" width="40" height="45" rx="4" fill="#B8892E" opacity=".25"/>
+          <rect x="130" y="30" width="40" height="55" rx="4" fill="#B8892E" opacity=".45"/>
+          <line x1="30" y1="20" x2="30" y2="14" stroke="#7A5008" stroke-width="1" stroke-linecap="round"/>
+          <path d="M30 14 C28.5 9 28.8 4 30 -1 C31.2 4 31.5 9 30 14Z" fill="#DDB95A" opacity=".85"/>
+          <circle cx="30" cy="-0.5" r="2" fill="#FFF0A0" opacity=".9"/>
+          <line x1="150" y1="20" x2="150" y2="14" stroke="#7A5008" stroke-width="1" stroke-linecap="round"/>
+          <path d="M150 14 C148.5 9 148.8 4 150 -1 C151.2 4 151.5 9 150 14Z" fill="#DDB95A" opacity=".85"/>
+          <circle cx="150" cy="-0.5" r="2" fill="#FFF0A0" opacity=".9"/>
+          <text x="100" y="115" text-anchor="middle" fill="#DDB95A" font-family="serif" font-size="9" letter-spacing="2" opacity=".7">RITUAL SET</text>
+        </svg>
+      </div>
+      <div class="exp-body">
+        <span class="exp-tag" style="background:rgba(184,137,46,.1);color:#8B6010">Set especial</span>
+        <div class="exp-title">Ritual Set · Colección completa</div>
+        <div class="exp-desc">Los 20 aromas de la colección Alchemy en un set de edición limitada. Caja de madera grabada, guía de rituales y quemador incluidos.</div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div class="exp-price">$145 · Ed. limitada</div>
+          <button class="btn-p" style="font-size:9px;padding:9px 16px" onclick="addCart('Ritual Set Completo','$145.00')">Reservar</button>
+        </div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-img" style="background:#EBF0EC">
+        <svg width="100" height="80" viewBox="0 0 200 120" fill="none">
+          <circle cx="100" cy="60" r="45" fill="none" stroke="#5C7A68" stroke-width=".8" opacity=".4"/>
+          <circle cx="100" cy="60" r="32" fill="#5C7A68" opacity=".08"/>
+          <path d="M100 20 C85 28 76 42 76 58 C76 74 85 85 100 90 C115 85 124 74 124 58 C124 42 115 28 100 20Z" fill="#5C7A68" opacity=".12"/>
+          <circle cx="100" cy="60" r="12" fill="#5C7A68" opacity=".3"/>
+          <circle cx="78" cy="40" r="4" fill="#B8892E" opacity=".5"/>
+          <circle cx="122" cy="40" r="4" fill="#B8892E" opacity=".5"/>
+          <circle cx="100" cy="22" r="3" fill="#B8892E" opacity=".7"/>
+          <text x="100" y="115" text-anchor="middle" fill="#5C7A68" font-family="serif" font-size="9" letter-spacing="2" opacity=".7">MEDITACIÓN</text>
+        </svg>
+      </div>
+      <div class="exp-body">
+        <span class="exp-tag" style="background:rgba(92,122,104,.12);color:#2D4A38">Experiencia digital</span>
+        <div class="exp-title">Kit de meditación aromática</div>
+        <div class="exp-desc">3 wax melts diseñados para acompañar prácticas de mindfulness + guía de meditación guiada descargable con 6 rituales aromáticos.</div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div class="exp-price">$28</div>
+          <button class="btn-p" style="font-size:9px;padding:9px 16px" onclick="addCart('Kit Meditación','$28.00')">Agregar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUSCRIPCIÓN MENSUAL -->
+<section class="section s-cream reveal" id="suscripcion">
+  <div class="eyebrow" style="justify-content:center">Suscripción Aromática</div>
+  <h2 class="sec-title d" style="text-align:center">Recibe el misterio cada mes</h2>
+  <p class="sec-desc d" style="margin:0 auto 40px; text-align:center">Únete al club de la Caja Sorpresa. Cada mes recibirás 3 wax melts curados según la estación y tu perfil emocional, acompañados de una meditación guiada.</p>
+  
+  <div style="background:#2C2418; border:1px solid rgba(196,149,74,.15); border-radius:20px; display:flex; flex-wrap:wrap; overflow:hidden;">
+    <div style="flex:1; min-width:300px; padding:48px; display:flex; flex-direction:column; justify-content:center; position:relative;">
+      <div style="font-size:12px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--moss); background:rgba(122,140,110,.2); padding:6px 14px; border-radius:100px; display:inline-block; align-self:flex-start; margin-bottom:16px;">CAJA SORPRESA MENSUAL</div>
+      <div style="font-family:'Cormorant Garamond',serif; font-size:32px; color:#F5EFE0; margin-bottom:12px;">El Ritual Constante</div>
+      <div style="font-size:13px; font-weight:300; color:rgba(245,239,224,.5); line-height:1.6; margin-bottom:24px;">Selecciona tu vibra del mes y nosotros armamos una selección secreta para ti. Envío gratis incluido en el club. Cancela cuando quieras.</div>
+      
+      <select id="subVibe" style="background:#352B1E; border:1px solid rgba(196,149,74,.2); color:#F5EFE0; font-family:'Jost',sans-serif; font-size:13px; font-weight:300; padding:12px 16px; border-radius:8px; outline:none; margin-bottom:24px; transition:border-color .2s;">
+        <option value="calma">Necesito calma y descanso profundo</option>
+        <option value="energia">Busco energía y vitalidad para trabajar</option>
+        <option value="mistico">Quiero aromas profundos para meditar</option>
+        <option value="romance">Deseo fragancias florales y románticas</option>
+        <option value="sorpresa">¡Sorpréndanme! Quiero explorar</option>
+      </select>
+      
+      <div style="display:flex; align-items:center; gap:20px;">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:300; color:var(--gold3);">$22.00 / mes</div>
+        <button class="btn-p" onclick="addCart('Caja Sorpresa Mensual ('+document.getElementById('subVibe').options[document.getElementById('subVibe').selectedIndex].text+')', '$22.00')">Suscribirme ahora</button>
+      </div>
+    </div>
+    <div style="flex:1; min-width:300px; background:linear-gradient(135deg, rgba(44,36,24,0), rgba(196,149,74,.05)), radial-gradient(circle at center, rgba(196,149,74,.05) 0%, rgba(196,149,74,.05) 20%, transparent 20.5%, transparent 40%, rgba(196,149,74,.1) 40.5%, transparent 41%); position:relative; min-height:300px; display:flex; align-items:center; justify-content:center;">
+       <!-- Mockup of a box -->
+       <div style="width:160px; height:160px; border:1px solid rgba(196,149,74,.3); background:#352B1E; transform:rotate(-5deg); border-radius:12px; display:flex; align-items:center; justify-content:center; position:relative; box-shadow:0 24px 40px rgba(0,0,0,.4);">
+         <div style="position:absolute; width:100%; height:20px; background:rgba(196,149,74,.1); top:30%;"></div>
+         <div style="position:absolute; width:20px; height:100%; background:rgba(196,149,74,.1); left:40%;"></div>
+         <span style="font-size:40px;">🎁</span>
+       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ASTROLOGÍA Y AROMAS -->
+<section class="section s-forest reveal" id="astrologia">
+  <div class="eyebrow" style="color:var(--luna); justify-content:center;">Conexión Estelar</div>
+  <h2 class="sec-title l" style="text-align:center; color:#fff;">Aromas guiados por los astros</h2>
+  <p class="sec-desc l" style="margin:0 auto 40px; text-align:center;">Descubre el wax melt que resuena con la energía vibratoria de tu signo zodiacal en este momento.</p>
+  
+  <div style="max-width:600px; margin:0 auto; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:24px; padding:40px; text-align:center;">
+    <div style="font-size:12px; font-weight:300; color:rgba(255,255,255,.6); margin-bottom:12px;">Selecciona tu signo solar, lunar o ascendente</div>
+    <select id="zodiacSign" style="background:#1E3328; border:1px solid rgba(255,255,255,.2); color:#F5EFE0; font-family:'Jost',sans-serif; font-size:14px; font-weight:300; padding:14px 20px; border-radius:100px; outline:none; transition:border-color .2s; width:100%; max-width:300px; margin:0 auto 32px; display:block;" onchange="updateZodiacAroma()">
+      <option value="" disabled selected>Elegir signo zodiacal...</option>
+      <option value="fuego">Aries · Leo · Sagitario (Fuego)</option>
+      <option value="tierra">Tauro · Virgo · Capricornio (Tierra)</option>
+      <option value="aire">Géminis · Libra · Acuario (Aire)</option>
+      <option value="agua">Cáncer · Escorpio · Piscis (Agua)</option>
+    </select>
+    
+    <div id="zodiacResult" style="display:none; animation:fadeUp .4s ease;">
+      <div id="zIcon" style="font-size:48px; margin-bottom:16px;">✨</div>
+      <div style="font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-bottom:8px;">Tu aroma cósmico es</div>
+      <div id="zName" style="font-family:'Cormorant Garamond',serif; font-size:32px; color:#F5EFE0; margin-bottom:12px;">Noche de Ámbar</div>
+      <div id="zDesc" style="font-size:13px; font-weight:300; color:rgba(255,255,255,.7); line-height:1.6; margin-bottom:24px;">Las personas de fuego buscan intensidad y pasión. Este aroma nutrirá tu fuerza interior.</div>
+      <button class="btn-p" style="background:var(--luna); color:var(--forest); margin:0 auto;" onclick="addCart(document.getElementById('zName').textContent, '$8.50')">Añadir al ritual — $8.50</button>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRO / LOGIN -->
+<section class="section s-bg reveal" id="registro">
+  <div style="text-align:center;margin-bottom:40px">
+    <div class="eyebrow" style="justify-content:center">Únete a Velunisa</div>
+    <h2 class="sec-title d">Forma parte del ritual</h2>
+    <p class="sec-desc d" style="margin:0 auto">Regístrate y desbloquea tu kit de bienvenida, descuentos exclusivos y acceso a la comunidad.</p>
+  </div>
+  <div class="auth-grid">
+    <div class="auth-left">
+      <div style="position:relative;z-index:1">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:9px;letter-spacing:.5em;text-transform:uppercase;color:rgba(184,137,46,.6);margin-bottom:16px">Bonos de bienvenida</div>
+        <div class="bonos-list">
+          <div class="bono-item">
+            <div class="bono-emoji">🎁</div>
+            <div><div class="bono-name" id="bonoAuthPct">15% en tu primera compra</div><div class="bono-detail" id="bonoAuthLbl">Código automático al registrarte. Válido 30 días.</div></div>
+          </div>
+          <div class="bono-item">
+            <div class="bono-emoji">🕯️</div>
+            <div><div class="bono-name">Wax melt gratis</div><div class="bono-detail">Noche de Ámbar incluido con tu primer pedido.</div></div>
+          </div>
+          <div class="bono-item">
+            <div class="bono-emoji">⭐</div>
+            <div><div class="bono-name">100 puntos de bienvenida</div><div class="bono-detail">Para canjear por productos desde tu primer día.</div></div>
+          </div>
+          <div class="bono-item">
+            <div class="bono-emoji">🌿</div>
+            <div><div class="bono-name">Acceso a comunidad privada</div><div class="bono-detail">Tips, rituales y lanzamientos exclusivos.</div></div>
+          </div>
+          <div class="bono-item">
+            <div class="bono-emoji">✨</div>
+            <div><div class="bono-name">Sorpresa aromática</div><div class="bono-detail">Un regalo especial en tu primera entrega.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="tab-btns">
+        <button class="tab-btn active" id="tabReg" onclick="switchTab('reg')">Registrarme</button>
+        <button class="tab-btn" id="tabLogin" onclick="switchTab('login')">Iniciar sesión</button>
+      </div>
+      <div id="formReg">
+        <div class="form-group"><label class="form-label">Nombre completo</label><input class="form-input" type="text" placeholder="Tu nombre"/></div>
+        <div class="form-group"><label class="form-label">Correo electrónico</label><input class="form-input" type="email" placeholder="tu@correo.com"/></div>
+        <div class="form-group"><label class="form-label">Contraseña</label><input class="form-input" type="password" placeholder="Mínimo 8 caracteres"/></div>
+        <div class="form-group"><label class="form-label">Ciudad</label><input class="form-input" type="text" placeholder="Quito, Guayaquil..."/></div>
+        <div style="margin-bottom:16px"><label style="display:flex;align-items:flex-start;gap:10px"><input type="checkbox" style="margin-top:2px;accent-color:var(--gold)"/><span style="font-size:12px;font-weight:300;color:var(--muted);line-height:1.5">Acepto los términos y quiero recibir mis bonos de bienvenida, novedades y rituales aromáticos exclusivos.</span></label></div>
+        <button class="btn-p" style="width:100%;justify-content:center" onclick="handleRegister()">Crear mi cuenta y recibir bonos</button>
+        <p id="bonoRegCode" style="font-size:11px;font-weight:300;color:var(--muted2);text-align:center;margin-top:12px">Al registrarte recibes tu código <strong style="color:var(--gold)">BIENVENIDA15</strong> al instante</p>
+      </div>
+      <div id="formLogin" style="display:none">
+        <div class="form-group"><label class="form-label">Correo electrónico</label><input class="form-input" type="email" placeholder="tu@correo.com"/></div>
+        <div class="form-group"><label class="form-label">Contraseña</label><input class="form-input" type="password" placeholder="Tu contraseña"/></div>
+        <button class="btn-p" style="width:100%;justify-content:center">Ingresar</button>
+        <p style="font-size:11px;font-weight:300;color:var(--muted2);text-align:center;margin-top:12px">¿Olvidaste tu contraseña? <span style="color:var(--gold);cursor:pointer;" onclick="showToast('📧 Te enviamos un enlace de recuperación')">Recuperar</span></p>
+      </div>
+      <div id="formProfile" style="display:none; text-align:center;">
+        <div style="font-size:42px; margin-bottom:10px; animation:bounce 2s infinite;">✨</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:24px; color:#F5EFE0; margin-bottom:4px;" id="profileName">Tu Perfil</div>
+        <div style="font-size:12px; font-weight:300; color:var(--muted); margin-bottom:24px;">Miembro del Círculo Aromático Velunisa</div>
+        <div style="background:rgba(196,149,74,.05); border:1px solid rgba(196,149,74,.15); border-radius:12px; padding:20px; text-align:left;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:12px;">
+            <div>
+              <div style="font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted2);">Puntos Acumulados</div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:32px; color:var(--gold3); line-height:1;" id="profilePoints">100</div>
+            </div>
+            <div style="font-size:11px; font-weight:300; color:rgba(245,239,224,.5);">Meta: 150 pts</div>
+          </div>
+          <div style="height:4px; background:rgba(245,239,224,.1); border-radius:4px; overflow:hidden; margin-bottom:8px;">
+            <div id="pointsBar" style="height:100%; width:66%; background:linear-gradient(90deg, #C4954A, #D4A847); border-radius:4px; transition:width 1s cubic-bezier(.16,1,.3,1);"></div>
+          </div>
+          <div style="font-size:11px; font-weight:300; color:var(--muted); text-align:center;">Estás a <b style="color:var(--gold3)">50 puntos</b> de llevarte un <b>Quemador Eléctrico Gratuito</b>.</div>
+        </div>
+        <button class="btn-g" style="margin-top:24px; width:100%;" onclick="window.handleLogout()">Cerrar sesión</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMUNIDAD -->
+<section class="section s-cream reveal" id="comunidad">
+  <div class="eyebrow">Comunidad Velunisa</div>
+  <h2 class="sec-title d">Tu voz es parte<br>de esta marca</h2>
+  <p class="sec-desc d">Comparte, pregunta, sugiere. Esta página crece contigo.</p>
+  <div class="community-grid">
+
+    <!-- Comentarios -->
+    <div class="comm-box">
+      <div class="comm-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#B8892E" stroke-width="1" fill="none"/></svg>
+        Comparte tu experiencia
+      </div>
+      <div class="stars-select" id="starsInput">
+        <button class="star-btn" onclick="rateStar(1)">★</button>
+        <button class="star-btn" onclick="rateStar(2)">★</button>
+        <button class="star-btn" onclick="rateStar(3)">★</button>
+        <button class="star-btn" onclick="rateStar(4)">★</button>
+        <button class="star-btn" onclick="rateStar(5)">★</button>
+      </div>
+      <div class="form-group"><input class="form-input" id="commentName" type="text" placeholder="Tu nombre"/></div>
+      <textarea class="textarea" id="commentText" placeholder="¿Qué aroma usas? ¿Cómo transformó tu espacio?"></textarea>
+      <button class="btn-p" style="width:100%;margin-top:10px" onclick="submitComment()">Publicar reseña</button>
+      <div class="comments-list" id="commentsList"></div>
+    </div>
+
+    <!-- Sugerencias + FAQ -->
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <!-- Sugerencias -->
+      <div class="comm-box">
+        <div class="comm-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#B8892E" stroke-width="1" fill="none"/><line x1="12" y1="8" x2="12" y2="12" stroke="#B8892E" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="16" r="1" fill="#B8892E"/></svg>
+          Buzón de sugerencias
+        </div>
+        <div class="suggest-tags">
+          <button class="stag" onclick="toggleTag(this)">Nuevos aromas</button>
+          <button class="stag" onclick="toggleTag(this)">Packaging</button>
+          <button class="stag" onclick="toggleTag(this)">Precios</button>
+          <button class="stag" onclick="toggleTag(this)">Quemadores</button>
+          <button class="stag" onclick="toggleTag(this)">Talleres</button>
+          <button class="stag" onclick="toggleTag(this)">Suscripción</button>
+        </div>
+        <textarea class="textarea" id="suggestText" placeholder="Tu sugerencia nos ayuda a mejorar..."></textarea>
+        <button class="btn-p" style="width:100%;margin-top:10px;background:var(--moss)" onclick="submitSuggest()">Enviar sugerencia</button>
+      </div>
+
+      <!-- FAQ -->
+      <div class="comm-box" id="faq">
+        <div class="comm-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#B8892E" stroke-width="1" fill="none"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" stroke="#B8892E" stroke-width="1" stroke-linecap="round"/><circle cx="12" cy="17" r="1" fill="#B8892E"/></svg>
+          Preguntas frecuentes
+        </div>
+        <div class="faq-list">
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Cuánto dura un wax melt?<span class="faq-icon">+</span></button><div class="faq-a">Cada cubo dura entre 8 y 12 horas de fragancia continua, dependiendo del tamaño del espacio y la temperatura del quemador. Una caja de 6 cubos equivale a semanas de uso.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Qué quemador necesito?<span class="faq-icon">+</span></button><div class="faq-a">Recomendamos quemadores eléctricos USB por seguridad y consistencia aromática. También funcionan con quemadores de tealight. No necesitas nada especial — si ya tienes uno, nuestros wax melts funcionarán perfectamente.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Envían a todo Ecuador?<span class="faq-icon">+</span></button><div class="faq-a">Sí, enviamos a todo el Ecuador continental. Guayaquil, Quito y principales ciudades reciben en 24-48h. Ciudades intermedias en 3-5 días hábiles. El envío es gratis en compras desde $30.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Puedo personalizar mi pedido?<span class="faq-icon">+</span></button><div class="faq-a">Absolutamente. Ofrecemos blends personalizados, sets de regalo con mensaje, packaging especial para eventos y corporativos. Contáctanos por WhatsApp para cotizar tu pedido personalizado.</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Son seguros para mascotas?<span class="faq-icon">+</span></button><div class="faq-a">Nuestros wax melts están formulados con aceites de fragancia libres de sustancias tóxicas para mascotas. Sin embargo, algunos aceites esenciales naturales pueden afectar a gatos. Consulta con tu veterinaria si tienes gatos en casa — podemos recomendar aromas específicamente seguros.</div></div>
+        </div>
+        <div style="margin-top:16px">
+          <div class="form-group"><input class="form-input" id="questionText" type="text" placeholder="¿Tienes otra pregunta?"/></div>
+          <button class="btn-p" style="width:100%;background:var(--forest)" onclick="submitQuestion()">Enviar pregunta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner reveal">
+  <div style="position:relative;z-index:1">
+    <h2 class="cta-title">Tu espacio merece<br>un aroma que lo cuente</h2>
+    <p class="cta-sub">20 fragancias únicas · Envío a todo Ecuador · Wax melt gratis con tu primera compra</p>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1">
+    <button class="btn-p" onclick="scrollTo({top:document.getElementById('coleccion').offsetTop,behavior:'smooth'})">Ver colección</button>
+    <button class="btn-g" style="border-color:rgba(240,232,200,.25);color:rgba(240,232,200,.65)" onclick="openBonoModal()">🎁 Mi bono de bienvenida</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     QUIZ: ENCUENTRA TU AROMA IDEAL
+══════════════════════════════════════ -->
+<section class="section s-bg2 reveal" id="quiz-aromas" style="padding:80px 48px;">
+  <div style="max-width:720px;margin:0 auto">
+    <div class="eyebrow inv" style="justify-content:center">Encuentra tu aroma</div>
+    <h2 class="sec-title l" style="text-align:center;margin-bottom:8px">¿Qué aroma<br>es para ti?</h2>
+    <p style="font-size:14px;font-weight:300;color:rgba(245,239,224,.45);text-align:center;margin-bottom:40px;max-width:440px;margin-left:auto;margin-right:auto;">
+      Responde 5 preguntas y te recomendamos el wax melt perfecto para tu espacio y momento.
+    </p>
+
+    <div style="background:#2C2418;border-radius:24px;border:1px solid rgba(196,149,74,.12);overflow:hidden;">
+      <!-- Barra progreso -->
+      <div style="height:3px;background:#352B1E;">
+        <div id="qProgressBar" style="height:100%;background:linear-gradient(to right,#C4954A,#D4A847);width:0%;transition:width .5s cubic-bezier(.16,1,.3,1);border-radius:2px;"></div>
+      </div>
+
+      <div style="padding:36px 40px;">
+        <!-- Indicador pasos -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;">
+          <div id="qStepLabel" style="font-size:9px;letter-spacing:.45em;text-transform:uppercase;color:rgba(196,149,74,.55);">Pregunta 1 de 5</div>
+          <div style="display:flex;gap:6px;">
+            <div class="qdot" id="qd1" style="width:8px;height:8px;border-radius:50%;background:#C4954A;transition:all .3s;"></div>
+            <div class="qdot" id="qd2" style="width:8px;height:8px;border-radius:50%;background:rgba(196,149,74,.2);transition:all .3s;"></div>
+            <div class="qdot" id="qd3" style="width:8px;height:8px;border-radius:50%;background:rgba(196,149,74,.2);transition:all .3s;"></div>
+            <div class="qdot" id="qd4" style="width:8px;height:8px;border-radius:50%;background:rgba(196,149,74,.2);transition:all .3s;"></div>
+            <div class="qdot" id="qd5" style="width:8px;height:8px;border-radius:50%;background:rgba(196,149,74,.2);transition:all .3s;"></div>
+          </div>
+        </div>
+
+        <!-- Pregunta -->
+        <div id="quizContainer">
+          <div id="qQuestion" style="font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.8vw,30px);font-weight:300;color:#F5EFE0;line-height:1.35;margin-bottom:8px;"></div>
+          <div id="qSubtext" style="font-size:12px;font-weight:300;color:rgba(245,239,224,.38);margin-bottom:24px;"></div>
+          <div id="qOptions" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"></div>
+        </div>
+
+        <!-- Resultado -->
+        <div id="quizResult" style="display:none;text-align:center;">
+          <div style="width:80px;height:80px;margin:0 auto 20px;opacity:.9;" id="qResultIcon"></div>
+          <div style="font-size:9px;letter-spacing:.55em;text-transform:uppercase;color:rgba(196,149,74,.55);margin-bottom:10px;">Tu aroma ideal es</div>
+          <div id="qResultName" style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,44px);font-weight:300;color:#C4954A;margin-bottom:10px;"></div>
+          <div id="qResultNotes" style="font-size:11px;letter-spacing:.22em;color:rgba(196,149,74,.6);margin-bottom:14px;"></div>
+          <div id="qResultDesc" style="font-size:14px;font-weight:300;color:rgba(245,239,224,.55);line-height:1.75;max-width:420px;margin:0 auto 28px;"></div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <button onclick="addCart(quizResultProduct,'$8.50')" class="btn-p" style="border-radius:100px;padding:12px 28px;">Agregar al carrito — $8.50</button>
+            <button onclick="restartQuiz()" style="padding:12px 24px;border-radius:100px;background:transparent;border:1px solid rgba(196,149,74,.3);color:#C4954A;font-size:9px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .2s;font-family:'Jost',sans-serif;" onmouseover="this.style.background='rgba(196,149,74,.1)'" onmouseout="this.style.background='transparent'">Volver a intentar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- NEWSLETTER -->
+<div class="newsletter reveal">
+  <div class="eyebrow" style="justify-content:center">Únete al círculo</div>
+  <h2 class="sec-title d" style="margin:0 auto;text-align:center">Sé la primera en saber</h2>
+  <p style="font-size:13px;font-weight:300;color:var(--muted2);margin-top:8px;text-align:center">Nuevos aromas, rituales, descuentos exclusivos y lanzamientos secretos.</p>
+  <form class="nl-form" onsubmit="handleNewsletter(event)">
+    <input class="nl-input" type="email" placeholder="tu@correo.com" required/>
+    <button class="nl-btn" type="submit">Suscribirme</button>
+  </form>
+  <p style="font-size:10px;font-weight:300;color:var(--muted2);text-align:center;margin-top:10px">Sin spam. Solo aromas y rituales. Puedes salirte cuando quieras.</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="fbrand">Velunisa</div>
+      <div class="fsub">Alchemy Aromas</div>
+      <p class="fdesc">Wax melts artesanales de cera de soja con fragancias premium. Hechos a mano en Quito, Ecuador, desde 2019.</p>
+    </div>
+    <div>
+      <div class="fcol-title">Tienda</div>
+      <ul class="flinks">
+        <li><a href="#coleccion">Colección completa</a></li>
+        <li><a href="#crea">Crea tu blend</a></li>
+        <li><a href="#experiencias">Kits y experiencias</a></li>
+        <li><a href="#registro">Mi cuenta</a></li>
+        <li><a href="#" onclick="openBonoModal()">Bono bienvenida</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fcol-title">Información</div>
+      <ul class="flinks">
+        <li><a href="#">Sobre Velunisa</a></li>
+        <li><a href="#">Cómo usar wax melts</a></li>
+        <li><a href="#faq">Preguntas frecuentes</a></li>
+        <li><a href="#">Política de envíos</a></li>
+        <li><a href="#">Términos y condiciones</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fcol-title">Contacto</div>
+      <ul class="flinks">
+        <li><a href="#">Instagram @velunisa.ec</a></li>
+        <li><a href="#">WhatsApp · Pedidos</a></li>
+        <li><a href="#">TikTok @velunisa</a></li>
+        <li><a href="#"><span class="__cf_email__" data-cfemail="41292e2d200137242d342f2832206f222e2c">[email&#160;protected]</span></a></li>
+        <li><a href="#">Quito, Ecuador</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="fcopy">© 2025 Velunisa · Alchemy Aromas · Todos los derechos reservados · Hecho con amor en Ecuador</p>
+    <div class="fsocials">
+      <a class="fsocial" href="#">Instagram</a>
+      <a class="fsocial" href="#">WhatsApp</a>
+      <a class="fsocial" href="#">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+
+<!-- CARRITO DE COMPRAS -->
+<div id="cartOverlay" style="position:fixed;inset:0;background:rgba(13,10,8,.75);z-index:800;display:none;backdrop-filter:blur(4px);" onclick="if(event.target===this)closeCart()">
+  <div id="cartPanel" style="position:absolute;right:0;top:0;bottom:0;width:420px;background:#231E18;border-left:1px solid rgba(196,149,74,.15);overflow-y:auto;display:flex;flex-direction:column;animation:slideIn .3s ease;">
+    <!-- Header -->
+    <div style="padding:24px 24px 16px;border-bottom:1px solid rgba(196,149,74,.1);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:#F5EFE0;">Tu carrito</div>
+        <div id="cartSubtitle" style="font-size:10px;letter-spacing:.22em;color:rgba(196,149,74,.6);margin-top:2px;">0 productos</div>
+      </div>
+      <button onclick="closeCart()" style="background:none;border:none;color:rgba(245,239,224,.4);font-size:22px;cursor:pointer;transition:color .2s;padding:4px;" onmouseover="this.style.color='#C4954A'" onmouseout="this.style.color='rgba(245,239,224,.4)'">✕</button>
+    </div>
+
+    <!-- Cupón -->
+    <div style="padding:12px 24px;background:rgba(196,149,74,.05);border-bottom:1px solid rgba(196,149,74,.08);flex-shrink:0;">
+      <div style="display:flex;gap:8px;">
+        <input id="cartCouponInput" type="text" placeholder="Código de descuento" style="flex:1;background:rgba(196,149,74,.08);border:1px solid rgba(196,149,74,.18);border-radius:100px;padding:8px 14px;font-size:11px;color:#F5EFE0;outline:none;font-family:'Jost',sans-serif;" onfocus="this.style.borderColor='#C4954A'" onblur="this.style.borderColor='rgba(196,149,74,.18)'"/>
+        <button onclick="applyCouponCart()" style="background:#C4954A;color:#1C1410;border:none;border-radius:100px;padding:8px 16px;font-size:9px;letter-spacing:.2em;font-weight:600;text-transform:uppercase;cursor:pointer;transition:background .2s;font-family:'Jost',sans-serif;" onmouseover="this.style.background='#D4A847'" onmouseout="this.style.background='#C4954A'">Aplicar</button>
+      </div>
+      <div id="couponCartMsg" style="font-size:10px;color:rgba(196,149,74,.7);margin-top:6px;padding-left:4px;display:none;"></div>
+    </div>
+
+    <!-- Items -->
+    <div id="cartItems" style="flex:1;padding:16px 24px;overflow-y:auto;"></div>
+
+    <!-- Regalo -->
+    <div id="cartGiftSection" style="padding:16px 24px; border-top:1px solid rgba(196,149,74,.1); flex-shrink:0; background:var(--bg3);">
+      <label style="display:flex; align-items:flex-start; gap:8px; cursor:pointer;">
+        <input type="checkbox" id="cartIsGift" onchange="document.getElementById('giftMsgBox').style.display=this.checked?'block':'none'" style="margin-top:2px; accent-color:#C4954A;"> 
+        <span style="font-size:12px; font-weight:300; color:#F5EFE0; line-height:1.4;">Este pedido es para un regalo <span style="font-size:14px;">🎁</span></span>
+      </label>
+      <div id="giftMsgBox" style="display:none; margin-top:10px;">
+        <textarea id="cartGiftMsg" placeholder="Escribe tu mensaje para incluirlo en la tarjeta (Ej: Para Mamá, con amor...)" style="width:100%; height:60px; background:rgba(196,149,74,.05); border:1px solid rgba(196,149,74,.2); border-radius:8px; padding:10px; font-family:'Jost',sans-serif; font-size:12px; font-weight:300; color:#F5EFE0; outline:none; resize:none; transition:border-color .2s;" onfocus="this.style.borderColor='#C4954A'" onblur="this.style.borderColor='rgba(196,149,74,.2)'"></textarea>
+      </div>
+    </div>
+
+    <!-- Resumen -->
+    <div id="cartSummary" style="flex-shrink:0;padding:20px 24px;border-top:1px solid rgba(196,149,74,.1);background:#2C2418;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <span style="font-size:12px;font-weight:300;color:rgba(245,239,224,.5);">Subtotal</span>
+        <span id="cartSubtotalAmt" style="font-size:12px;font-weight:300;color:rgba(245,239,224,.7);">$0.00</span>
+      </div>
+      <div id="cartDiscountRow" style="display:none;justify-content:space-between;margin-bottom:8px;">
+        <span style="font-size:12px;font-weight:300;color:rgba(196,149,74,.7);">Descuento</span>
+        <span id="cartDiscountAmt" style="font-size:12px;font-weight:300;color:#C4954A;">-$0.00</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:20px;padding-top:10px;border-top:1px solid rgba(196,149,74,.1);">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;color:#F5EFE0;">Total</span>
+        <span id="cartTotalAmt" style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:#C4954A;">$0.00</span>
+      </div>
+      <button onclick="checkoutCart()" id="checkoutBtn" style="width:100%;background:#C4954A;color:#1C1410;border:none;border-radius:100px;padding:14px;font-family:'Jost',sans-serif;font-size:10px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;transition:all .25s;" onmouseover="this.style.background='#D4A847'" onmouseout="this.style.background='#C4954A'">
+        Proceder al pago por WhatsApp
+      </button>
+      <button onclick="clearCart()" style="width:100%;background:transparent;border:none;font-size:10px;font-weight:300;color:rgba(245,239,224,.3);cursor:pointer;padding:10px;text-decoration:underline;font-family:'Jost',sans-serif;transition:color .2s;margin-top:4px;" onmouseover="this.style.color='rgba(245,239,224,.6)'" onmouseout="this.style.color='rgba(245,239,224,.3)'">Vaciar carrito</button>
+    </div>
+
+    <!-- Empty state -->
+    <div id="cartEmpty" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 24px;text-align:center;">
+      <div style="font-size:48px;margin-bottom:16px;opacity:.4;">🕯️</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:rgba(245,239,224,.5);margin-bottom:8px;">Tu carrito está vacío</div>
+      <div style="font-size:12px;font-weight:300;color:rgba(245,239,224,.3);">Agrega tus aromas favoritos de la colección</div>
+      <button onclick="closeCart();document.getElementById('coleccion').scrollIntoView({behavior:'smooth'})" style="margin-top:20px;background:transparent;border:1px solid rgba(196,149,74,.3);color:#C4954A;font-family:'Jost',sans-serif;font-size:9px;letter-spacing:.28em;text-transform:uppercase;padding:10px 20px;border-radius:100px;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='rgba(196,149,74,.1)'" onmouseout="this.style.background='transparent'">Ver colección</button>
+    </div>
+  </div>
+</div>
+<!-- PANEL DE CONTROL -->
+<div class="panel-overlay" id="panelOverlay" onclick="closePanel(event)">
+  <div class="panel" onclick="event.stopPropagation()">
+    <div class="panel-header">
+      <div class="panel-title">Panel · Velunisa</div>
+      <button class="panel-close" onclick="closePanel()">✕</button>
+    </div>
+    <!-- Panel tabs -->
+    <div style="display:flex;gap:4px;margin-bottom:20px;background:rgba(196,149,74,.06);border-radius:10px;padding:4px;">
+      <button onclick="switchPanelTab('dashboard')" id="ptab-dashboard" style="flex:1;padding:7px 4px;border:none;border-radius:8px;font-family:'Jost',sans-serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .2s;background:#C4954A;color:#1C1410;font-weight:600;">Dashboard</button>
+      <button onclick="switchPanelTab('catalog')" id="ptab-catalog" style="flex:1;padding:7px 4px;border:none;border-radius:8px;font-family:'Jost',sans-serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .2s;background:transparent;color:rgba(245,239,224,.45);">Catálogo</button>
+      <button onclick="switchPanelTab('messages')" id="ptab-messages" style="flex:1;padding:7px 4px;border:none;border-radius:8px;font-family:'Jost',sans-serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .2s;background:transparent;color:rgba(245,239,224,.45);position:relative;">
+        Mensajes
+        <span id="msgBadge" style="position:absolute;top:2px;right:4px;width:7px;height:7px;background:#C4954A;border-radius:50%;display:none;"></span>
+      </button>
+      <button onclick="switchPanelTab('redes')" id="ptab-redes" style="flex:1;padding:7px 4px;border:none;border-radius:8px;font-family:'Jost',sans-serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .2s;background:transparent;color:rgba(245,239,224,.45);">Redes</button>
+    </div>
+
+
+    <div class="panel-stats">
+      <div class="pstat"><div class="pstat-num" id="ps1">0</div><div class="pstat-lbl">Pedidos</div></div>
+      <div class="pstat"><div class="pstat-num" id="ps2">0</div><div class="pstat-lbl">Clientes</div></div>
+      <div class="pstat"><div class="pstat-num" id="ps3">0</div><div class="pstat-lbl">Reseñas</div></div>
+      <div class="pstat"><div class="pstat-num" id="ps4">0</div><div class="pstat-lbl">Sugerencias</div></div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-section-title">⚡ Configurar bono de bienvenida</div>
+      <label class="panel-label">Porcentaje de descuento (%)</label>
+      <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+        <button onclick="setDiscount(5)" style="flex:1;padding:8px 4px;background:rgba(196,149,74,.08);border:1px solid rgba(196,149,74,.2);color:#C4954A;font-size:11px;border-radius:8px;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='rgba(196,149,74,.2)'" onmouseout="this.style.background='rgba(196,149,74,.08)'">5%</button>
+        <button onclick="setDiscount(10)" style="flex:1;padding:8px 4px;background:rgba(196,149,74,.08);border:1px solid rgba(196,149,74,.2);color:#C4954A;font-size:11px;border-radius:8px;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='rgba(196,149,74,.2)'" onmouseout="this.style.background='rgba(196,149,74,.08)'">10%</button>
+        <button onclick="setDiscount(15)" style="flex:1;padding:8px 4px;background:rgba(196,149,74,.15);border:1px solid rgba(196,149,74,.4);color:#D4A847;font-size:11px;font-weight:600;border-radius:8px;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='rgba(196,149,74,.25)'" onmouseout="this.style.background='rgba(196,149,74,.15)'">15% ✓</button>
+        <button onclick="setDiscount(20)" style="flex:1;padding:8px 4px;background:rgba(196,149,74,.08);border:1px solid rgba(196,149,74,.2);color:#C4954A;font-size:11px;border-radius:8px;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='rgba(196,149,74,.2)'" onmouseout="this.style.background='rgba(196,149,74,.08)'">20%</button>
+        <button onclick="setDiscount(25)" style="flex:1;padding:8px 4px;background:rgba(196,149,74,.08);border:1px solid rgba(196,149,74,.2);color:#C4954A;font-size:11px;border-radius:8px;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='rgba(196,149,74,.2)'" onmouseout="this.style.background='rgba(196,149,74,.08)'">25%</button>
+      </div>
+      <label class="panel-label">O escribe un porcentaje personalizado</label>
+      <input class="panel-input" id="discountPct" type="number" min="1" max="80" value="15" placeholder="15"/>
+      <label class="panel-label">Código de descuento</label>
+      <input class="panel-input" id="discountCode" type="text" value="BIENVENIDA15" placeholder="BIENVENIDA15"/>
+      <label class="panel-label">Días de validez</label>
+      <input class="panel-input" id="discountDays" type="number" min="1" max="365" value="30" placeholder="30"/>
+      <button class="panel-btn" onclick="applyDiscount()">Aplicar y activar bono</button>
+      <div id="discountStatus" style="font-size:10px;color:rgba(196,149,74,.7);text-align:center;margin-top:8px;"></div>
+    </div>
+    <div class="panel-section">
+      <div class="panel-section-title">Gestionar esencias</div>
+      <label class="panel-label">Nombre de la esencia</label>
+      <input class="panel-input" id="newEsencia" type="text" placeholder="Ej: Oud Oscuro"/>
+      <label class="panel-label">Categoría</label>
+      <select class="panel-input" id="newCategoria" style="background:rgba(196,149,74,.06);border:1px solid rgba(196,149,74,.2);color:#F5EFE0;font-family:'Jost',sans-serif;font-size:13px;padding:10px 13px;border-radius:100px;outline:none;width:100%;margin-bottom:10px">
+        <option value="calido" style="background:#1E3328">Cálido</option>
+        <option value="fresco" style="background:#1E3328">Fresco</option>
+        <option value="mistico" style="background:#1E3328">Místico</option>
+        <option value="floral" style="background:#1E3328">Floral</option>
+      </select>
+      <label class="panel-label">Precio</label>
+      <input class="panel-input" id="newPrecio" type="text" placeholder="$8.50"/>
+      <button class="panel-btn" onclick="addEsencia()">Agregar esencia</button>
+      <div style="margin-top:14px">
+        <div class="panel-label">Esencias activas</div>
+        <div class="esencia-list" id="esenciaList"></div>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-section-title">Mensajes recibidos</div>
+      <div id="panelMessages" style="display:flex;flex-direction:column;gap:8px;max-height:200px;overflow-y:auto;"></div>
+    </div>
+
+    <div class="panel-section">
+      <div class="panel-section-title">Configuración rápida</div>
+      <button class="panel-btn outline" onclick="showToast('✓ Catálogo actualizado en la página');renderProducts('all')">Actualizar catálogo</button>
+      <button class="panel-btn outline" style="margin-top:8px" onclick="showToast('✓ Newsletter programado')">Enviar newsletter</button>
+      <button class="panel-btn outline" style="margin-top:8px" onclick="applyDiscount()">Activar bono activo</button>
+    </div>
+  </div>
+
+  <!-- TAB: CATÁLOGO -->
+  <div id="ptab-catalog-content" style="display:none;padding:0 28px 32px;">
+    <div style="margin-bottom:20px;">
+      <div style="font-size:9px;font-weight:500;letter-spacing:.38em;text-transform:uppercase;color:rgba(196,149,74,.65);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid rgba(196,149,74,.1);">Agregar nuevo producto</div>
+      <label class="panel-label">Nombre del aroma</label>
+      <input class="panel-input" id="newProdName" type="text" placeholder="Ej: Ámbar Salvaje"/>
+      <label class="panel-label">Notas aromáticas</label>
+      <input class="panel-input" id="newProdNotes" type="text" placeholder="Ej: Ámbar · Vetiver · Cedro"/>
+      <label class="panel-label">Precio</label>
+      <input class="panel-input" id="newProdPrice" type="text" placeholder="$8.50"/>
+      <label class="panel-label">Categoría</label>
+      <select id="newProdCat" style="width:100%;background:rgba(196,149,74,.06);border:1px solid rgba(196,149,74,.2);color:#F5EFE0;font-family:'Jost',sans-serif;font-size:13px;padding:10px 13px;border-radius:8px;outline:none;margin-bottom:10px;">
+        <option value="calido" style="background:#2C2418">Cálido</option>
+        <option value="fresco" style="background:#2C2418">Fresco</option>
+        <option value="mistico" style="background:#2C2418">Místico</option>
+        <option value="floral" style="background:#2C2418">Floral</option>
+      </select>
+      <label class="panel-label">Badge</label>
+      <select id="newProdBadge" style="width:100%;background:rgba(196,149,74,.06);border:1px solid rgba(196,149,74,.2);color:#F5EFE0;font-family:'Jost',sans-serif;font-size:13px;padding:10px 13px;border-radius:8px;outline:none;margin-bottom:10px;">
+        <option value="" style="background:#2C2418">Sin badge</option>
+        <option value="new" style="background:#2C2418">Nuevo</option>
+        <option value="popular" style="background:#2C2418">Popular</option>
+      </select>
+      <label class="panel-label">Color de acento (hex)</label>
+      <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+        <div onclick="selectColor('#C4954A',this)" style="width:24px;height:24px;border-radius:50%;background:#C4954A;cursor:pointer;border:2px solid transparent;transition:border .2s;" title="#C4954A"></div>
+        <div onclick="selectColor('#7A8C6E',this)" style="width:24px;height:24px;border-radius:50%;background:#7A8C6E;cursor:pointer;border:2px solid transparent;transition:border .2s;" title="#7A8C6E"></div>
+        <div onclick="selectColor('#C97090',this)" style="width:24px;height:24px;border-radius:50%;background:#C97090;cursor:pointer;border:2px solid transparent;transition:border .2s;" title="#C97090"></div>
+        <div onclick="selectColor('#A090BC',this)" style="width:24px;height:24px;border-radius:50%;background:#A090BC;cursor:pointer;border:2px solid transparent;transition:border .2s;" title="#A090BC"></div>
+        <div onclick="selectColor('#5A8AB0',this)" style="width:24px;height:24px;border-radius:50%;background:#5A8AB0;cursor:pointer;border:2px solid transparent;transition:border .2s;" title="#5A8AB0"></div>
+        <div onclick="selectColor('#A0522D',this)" style="width:24px;height:24px;border-radius:50%;background:#A0522D;cursor:pointer;border:2px solid transparent;transition:border .2s;" title="#A0522D"></div>
+        <input id="newProdColorInput" type="color" value="#C4954A" style="width:24px;height:24px;border:none;border-radius:50%;cursor:pointer;padding:0;" onchange="document.getElementById('newProdColorHex').value=this.value"/>
+      </div>
+      <input id="newProdColorHex" type="text" value="#C4954A" class="panel-input" placeholder="#C4954A" style="margin-bottom:10px;"/>
+      <button class="panel-btn" onclick="addProductFromPanel()">Agregar al catálogo</button>
+    </div>
+    <div>
+      <div style="font-size:9px;font-weight:500;letter-spacing:.38em;text-transform:uppercase;color:rgba(196,149,74,.65);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(196,149,74,.1);">Productos activos (<span id="prodCountPanel">20</span>)</div>
+      <div id="panelProdList" style="display:flex;flex-direction:column;gap:6px;max-height:300px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- TAB: MENSAJES -->
+  <div id="ptab-messages-content" style="display:none;padding:0 28px 32px;">
+    <div style="font-size:9px;font-weight:500;letter-spacing:.38em;text-transform:uppercase;color:rgba(196,149,74,.65);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid rgba(196,149,74,.1);">Bandeja de entrada</div>
+    <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;">
+      <button onclick="filterMsgs('all',this)" style="padding:5px 12px;border-radius:100px;background:#C4954A;color:#1C1410;border:none;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;font-weight:600;transition:all .2s;" id="mf-all">Todos</button>
+      <button onclick="filterMsgs('Reseña',this)" style="padding:5px 12px;border-radius:100px;background:transparent;border:1px solid rgba(196,149,74,.2);color:rgba(245,239,224,.55);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;transition:all .2s;" id="mf-review">Reseñas</button>
+      <button onclick="filterMsgs('Sugerencia',this)" style="padding:5px 12px;border-radius:100px;background:transparent;border:1px solid rgba(196,149,74,.2);color:rgba(245,239,224,.55);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;transition:all .2s;" id="mf-sug">Sugerencias</button>
+      <button onclick="filterMsgs('Pregunta',this)" style="padding:5px 12px;border-radius:100px;background:transparent;border:1px solid rgba(196,149,74,.2);color:rgba(245,239,224,.55);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;transition:all .2s;" id="mf-q">Preguntas</button>
+    </div>
+    <div id="panelInbox" style="display:flex;flex-direction:column;gap:8px;max-height:480px;overflow-y:auto;">
+      <div style="font-size:12px;font-weight:300;color:rgba(245,239,224,.3);padding:20px;text-align:center;">Sin mensajes aún · Los comentarios y sugerencias de clientes aparecerán aquí</div>
+    </div>
+    <button onclick="clearMessages()" style="width:100%;margin-top:12px;background:transparent;border:1px solid rgba(255,80,80,.2);color:rgba(255,80,80,.5);font-family:'Jost',sans-serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;padding:9px;border-radius:8px;cursor:pointer;transition:all .2s;" onmouseover="this.style.borderColor='rgba(255,80,80,.4)'" onmouseout="this.style.borderColor='rgba(255,80,80,.2)'">Limpiar bandeja</button>
+  </div>
+
+  <!-- TAB: REDES -->
+  <div id="ptab-redes-content" style="display:none;padding:0 28px 32px;">
+    <div style="font-size:9px;font-weight:500;letter-spacing:.38em;text-transform:uppercase;color:rgba(196,149,74,.65);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid rgba(196,149,74,.1);">Configurar enlaces de redes sociales</div>
+
+    <label class="panel-label">Instagram (@usuario)</label>
+    <input class="panel-input" id="igUrl" type="text" value="velunisa.ec" placeholder="velunisa.ec" oninput="updateSocialLinks()"/>
+
+    <label class="panel-label">WhatsApp (número con código país)</label>
+    <input class="panel-input" id="waUrl" type="text" value="593999999999" placeholder="593999999999" oninput="updateSocialLinks()"/>
+
+    <label class="panel-label">Mensaje de bienvenida WhatsApp</label>
+    <input class="panel-input" id="waMsg" type="text" value="Hola Velunisa, quiero conocer sus aromas" placeholder="Mensaje..." oninput="updateSocialLinks()"/>
+
+    <label class="panel-label">TikTok (@usuario)</label>
+    <input class="panel-input" id="ttUrl" type="text" value="velunisa" placeholder="velunisa" oninput="updateSocialLinks()"/>
+
+    <label class="panel-label">Email de contacto</label>
+    <input class="panel-input" id="emailUrl" type="text" value="hola@velunisa.com" placeholder="hola@velunisa.com" oninput="updateSocialLinks()"/>
+
+    <button class="panel-btn" onclick="updateSocialLinks();showToast('✓ Redes sociales actualizadas')">Guardar enlaces</button>
+
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(196,149,74,.1);">
+      <div style="font-size:9px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(196,149,74,.55);margin-bottom:12px;">Vista previa de enlaces</div>
+      <div id="socialPreview" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- MODAL BONO -->
+<div class="modal-overlay" id="bonoModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeBonoModal()">✕</button>
+    <div class="eyebrow" style="justify-content:center;margin-bottom:10px">Bienvenida a Velunisa</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:#F5EFE0;text-align:center;margin-bottom:8px">Tu bono de bienvenida</h2>
+    <p style="font-size:13px;font-weight:300;color:rgba(245,239,224,.45);text-align:center;margin-bottom:4px">Regístrate y usa este código en tu primera compra</p>
+    <div class="coupon-box">
+      <div class="coupon-code" id="couponCodeDisplay">BIENVENIDA15</div>
+      <div class="coupon-lbl" id="couponLblDisplay">15% de descuento · Primera compra · 30 días</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px">
+      <div style="display:flex;gap:10px;align-items:center;font-size:13px;font-weight:300;color:var(--ink2)"><span style="color:var(--gold)">✓</span> Wax melt "Noche de Ámbar" gratis</div>
+      <div style="display:flex;gap:10px;align-items:center;font-size:13px;font-weight:300;color:var(--ink2)"><span style="color:var(--gold)">✓</span> 100 puntos de bienvenida</div>
+      <div style="display:flex;gap:10px;align-items:center;font-size:13px;font-weight:300;color:var(--ink2)"><span style="color:var(--gold)">✓</span> Guía de rituales aromáticos</div>
+      <div style="display:flex;gap:10px;align-items:center;font-size:13px;font-weight:300;color:var(--ink2)"><span style="color:var(--gold)">✓</span> Sorpresa aromática en tu entrega</div>
+    </div>
+    <button class="btn-p" style="width:100%" onclick="closeBonoModal();document.getElementById('registro').scrollIntoView({behavior:'smooth'})">Quiero mis bonos · Registrarme</button>
+    <button onclick="closeBonoModal()" style="width:100%;margin-top:8px;background:none;border:none;font-size:12px;font-weight:300;color:var(--muted);padding:8px;text-decoration:underline">Quizás después</button>
+  </div>
+</div>
+
+<!-- DICCIONARIO AROMÁTICO MODAL -->
+<div class="modal-overlay" id="dictModal">
+  <div class="modal" style="max-width:600px; padding:32px;">
+    <button class="modal-close" onclick="closeDict()">✕</button>
+    <div class="eyebrow" style="margin-bottom:10px">Conocimiento Botánico</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:#F5EFE0;margin-bottom:20px">Diccionario Aromático</h2>
+    <div style="display:flex; gap:12px; margin-bottom:24px; border-bottom:1px solid rgba(196,149,74,.2); padding-bottom:12px; overflow-x:auto;">
+      <button onclick="filterDict('todas')" class="tab-btn active" id="dtab-todas">Todas</button>
+      <button onclick="filterDict('calmante')" class="tab-btn" id="dtab-calmante">Calmantes</button>
+      <button onclick="filterDict('energizante')" class="tab-btn" id="dtab-energizante">Energizantes</button>
+    </div>
+    <div id="dictList" style="display:flex; flex-direction:column; gap:16px; max-height:400px; overflow-y:auto; padding-right:10px;"></div>
+  </div>
+</div>
+
+<!-- ALUNA AI CHAT -->
+<div id="aluna-btn" onclick="toggleAluna()" title="Habla con Aluna, nuestra inteligencia aromática">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+    <path d="M12 2C6.48 2 2 5.58 2 10c0 2.8 1.83 5.26 4.66 6.71.05.52-.28 1.94-1.2 3.14-.11.14-.02.35.15.36 2.37.1 4.41-1.07 5.22-1.63.7.13 1.42.21 2.17.21 5.52 0 10-3.58 10-8s-4.48-8-10-8z" stroke="#1C1410" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="8" cy="10" r="1.5" fill="#1C1410"/>
+    <circle cx="12" cy="10" r="1.5" fill="#1C1410"/>
+    <circle cx="16" cy="10" r="1.5" fill="#1C1410"/>
+  </svg>
+</div>
+
+<div id="aluna-chat">
+  <div class="aluna-hdr">
+    <div class="aluna-hdr-info">
+      <div class="aluna-avatar">✨</div>
+      <div>
+        <div class="aluna-name">Aluna IA</div>
+        <div class="aluna-status">En línea · Aprendiendo</div>
+      </div>
+    </div>
+    <button class="aluna-close" onclick="toggleAluna()">✕</button>
+  </div>
+  <div class="aluna-msgs" id="aluna-msgs">
+    <div class="msg-bubble msg-aluna">Hola, soy Aluna, la inteligencia artificial de Velunisa. 🌙 Fui creada para guiarte en tu camino aromático. ¿Con quién tengo el gusto de hablar hoy?</div>
+    <div class="aluna-typing" id="aluna-typing"><div class="dot-flashing"></div></div>
+  </div>
+  <div class="aluna-input-area">
+    <input type="text" class="aluna-input" id="aluna-input" placeholder="Escribe tu mensaje..." autocomplete="off" onkeypress="if(event.key==='Enter') sendAlunaMsg()"/>
+    <button class="aluna-send" onclick="sendAlunaMsg()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="#1C1410" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── JS SUSCRIPCION / ASTROLOGIA / DICCIONARIO ──
+var dictItems = [
+  {name:'Lavanda', desc:'Dulce, herbácea y floral.', bene:'Reina de la calma. Relaja el sistema nervioso, alivia el insomnio y reduce la ansiedad.', tag:'calmante', icon:'🟣'},
+  {name:'Bergamota', desc:'Cítrica, luminosa y ligeramente floral.', bene:'El sol líquido. Eleva el estado de ánimo y disipa la tristeza rápidamente.', tag:'energizante', icon:'🍋'},
+  {name:'Sándalo', desc:'Madera cálida, suave y dulce.', bene:'Promueve la paz espiritual. Ideal para meditar o crear ambientes íntimos.', tag:'calmante', icon:'🪵'},
+  {name:'Vetiver', desc:'Tierra húmeda, raíces profundas y humo.', bene:'El ancla emocional. Ayuda a concentrarse, estabiliza y elimina el exceso de pensamiento.', tag:'calmante', icon:'🌿'},
+  {name:'Jazmín', desc:'Intensamente exótica, dulce y rica.', bene:'Afrodisíaca por naturaleza. Despierta los sentidos, el optimismo y la confianza.', tag:'energizante', icon:'🌸'},
+  {name:'Incienso (Olíbano)', desc:'Resinoso, antiguo y profundo.', bene:'Purificador. Corta energías estancadas y eleva la vibración de cualquier espacio.', tag:'calmante', icon:'🪙'}
+];
+
+function openDict() {
+  renderDict('todas');
+  document.getElementById('dictModal').classList.add('open');
+}
+function closeDict() { document.getElementById('dictModal').classList.remove('open'); }
+function filterDict(tag) {
+  document.querySelectorAll('[id^="dtab-"]').forEach(b=>b.classList.remove('active'));
+  document.getElementById('dtab-'+tag).classList.add('active');
+  renderDict(tag);
+}
+function renderDict(filter) {
+  const list = filter==='todas' ? dictItems : dictItems.filter(i=>i.tag===filter);
+  document.getElementById('dictList').innerHTML = list.map(i=>`
+    <div style="background:rgba(196,149,74,.05); border:1px solid rgba(196,149,74,.15); padding:16px; border-radius:12px; display:flex; gap:16px;">
+      <div style="font-size:24px; flex-shrink:0;">${i.icon}</div>
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:18px; color:#F5EFE0; margin-bottom:4px;">${i.name}</div>
+        <div style="font-size:11px; font-style:italic; color:rgba(245,239,224,.5); margin-bottom:8px;">${i.desc}</div>
+        <div style="font-size:12px; font-weight:300; color:var(--muted); line-height:1.5;">${i.bene}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateZodiacAroma(){
+  const sign = document.getElementById('zodiacSign').value;
+  const res = document.getElementById('zodiacResult');
+  const signs = {
+    fuego: { i:'🔥', n:'Canela y Fuego', d:'Las personalidades de fuego brillan con intensidad y pasión. Las notas de canela, ámbar y sándalo nutren tu fuerza interior y vitalidad sin agotarte.' },
+    tierra: { i:'🌱', n:'Raíz y Cedro', d:'Tierra busca estabilidad, crecimiento y abundancia. El cedro y vetiver te enraizan, dándote paz mental para construir tus proyectos desde la calma.' },
+    aire: { i:'🌬️', n:'Limón y Viento', d:'El aire es mente, ideas y movimiento fluido. Las notas cítricas y de verbena mantienen tu mente despejada y lista para materializar tus sueños.' },
+    agua: { i:'💧', n:'Mar de Enero', d:'Profundidad, intuición y emoción. Déjate sostener por las notas marinas y la bergamota para fluir emocionalmente y limpiar tu campo energético.' }
+  };
+  if(signs[sign]){
+    document.getElementById('zIcon').textContent = signs[sign].i;
+    document.getElementById('zName').textContent = signs[sign].n;
+    document.getElementById('zDesc').textContent = signs[sign].d;
+    res.style.display = 'block';
+  }
+}
+
+// cursor handled above
+
+// ── TOAST ──
+function showToast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.style.transform='translateY(0)';t.style.opacity='1';
+  setTimeout(()=>{t.style.transform='translateY(16px)';t.style.opacity='0';},2800);
+}
+
+// ── COUNTERS ──
+function animCounter(el,target,suffix=''){
+  var current=0;var step=Math.ceil(target/60);
+  var timer=setInterval(()=>{
+    current+=step;if(current>=target){current=target;clearInterval(timer);}
+    el.textContent=current+(suffix||'');
+  },30);
+}
+setTimeout(()=>{
+  animCounter(document.getElementById('counter1'),20);
+  animCounter(document.getElementById('counter2'),380,'+');
+  animCounter(document.getElementById('ps1'),47);
+  animCounter(document.getElementById('ps2'),380);
+  animCounter(document.getElementById('ps3'),comments.length);
+  animCounter(document.getElementById('ps4'),12);
+},600);
+
+// ── SCROLL ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+});
+
+// ── REVEAL ──
+var observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ── MOBILE MENU ──
+function toggleMobile(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ── NAV SCROLL ──
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    var href=a.getAttribute('href');
+    if(href==='#'||href==='')return;
+    var el =document.querySelector(href);
+    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}
+  });
+});
+
+// ── PRODUCTOS ──
+var products=[
+  {id:1,num:'01',name:'Noche de Ámbar',notes:'Vainilla · Sándalo · Ámbar',price:'$8.50',cat:'calido',ac:'#B8892E',badge:'popular',bg:'#2C2418'},
+  {id:2,num:'02',name:'Tierra en Flor',notes:'Rosa búlgara · Jazmín · Miel',price:'$8.50',cat:'floral',ac:'#7A9A6A',badge:'new',bg:'#243022'},
+  {id:3,num:'03',name:'Humo y Resina',notes:'Incienso · Mirra · Cedro',price:'$8.50',cat:'mistico',ac:'#8A7A6A',badge:null,bg:'#2C2A20'},
+  {id:4,num:'04',name:'Musgo y Rocío',notes:'Pino · Romero · Musgo',price:'$8.50',cat:'fresco',ac:'#5E7A6A',badge:null,bg:'#243028'},
+  {id:5,num:'05',name:'Primer Sol',notes:'Naranja · Canela · Clavo',price:'$8.50',cat:'calido',ac:'#C97828',badge:'popular',bg:'#302818'},
+  {id:6,num:'06',name:'Umbral Lunar',notes:'Lavanda · Manzanilla · Vainilla',price:'$8.50',cat:'mistico',ac:'#8A7AAA',badge:null,bg:'#28262E'},
+  {id:7,num:'07',name:'Canela y Fuego',notes:'Canela · Ámbar · Sándalo',price:'$8.50',cat:'calido',ac:'#C46040',badge:null,bg:'#302820'},
+  {id:8,num:'08',name:'Peonía y Rocío',notes:'Peonía · Rosa · Almizcle',price:'$8.50',cat:'floral',ac:'#C87888',badge:'new',bg:'#302824'},
+  {id:9,num:'09',name:'Raíz y Cedro',notes:'Cedro · Vetiver · Pino',price:'$8.50',cat:'mistico',ac:'#4A6A5A',badge:null,bg:'#243028'},
+  {id:10,num:'10',name:'Salvia Encendida',notes:'Salvia · Eucalipto · Romero',price:'$8.50',cat:'fresco',ac:'#6A8A5A',badge:null,bg:'#262E20'},
+  {id:11,num:'11',name:'Vainilla y Leña',notes:'Vainilla · Caramelo · Canela',price:'$8.50',cat:'calido',ac:'#C49030',badge:null,bg:'#302E22'},
+  {id:12,num:'12',name:'Mar de Enero',notes:'Bergamota · Sal marina · Ámbar',price:'$8.50',cat:'fresco',ac:'#5A8AB0',badge:'new',bg:'#242830'},
+  {id:13,num:'13',name:'Jazmín de Medianoche',notes:'Jazmín · Magnolia · Almizcle',price:'$8.50',cat:'floral',ac:'#8A7AB0',badge:'popular',bg:'#28262E'},
+  {id:14,num:'14',name:'Limón y Viento',notes:'Limón · Verbena · Jengibre',price:'$8.50',cat:'fresco',ac:'#9A9A28',badge:null,bg:'#2C2E20'},
+  {id:15,num:'15',name:'Copal Sagrado',notes:'Copal · Sándalo · Incienso',price:'$8.50',cat:'mistico',ac:'#8A6848',badge:null,bg:'#2C2A20'},
+  {id:16,num:'16',name:'Oud y Cielo',notes:'Oud · Cedro · Ámbar',price:'$9.50',cat:'mistico',ac:'#7A5820',badge:'popular',bg:'#2A2820'},
+  {id:17,num:'17',name:'Rosa Silvestre',notes:'Rosa · Vainilla · Pachulí',price:'$8.50',cat:'floral',ac:'#B86878',badge:null,bg:'#302824'},
+  {id:18,num:'18',name:'Hierba y Lluvia',notes:'Albahaca · Menta · Limón',price:'$8.50',cat:'fresco',ac:'#5A8850',badge:null,bg:'#262E20'},
+  {id:19,num:'19',name:'Mirra y Luna Nueva',notes:'Mirra · Ámbar · Clavo',price:'$8.50',cat:'mistico',ac:'#6A5878',badge:null,bg:'#28262C'},
+  {id:20,num:'20',name:'Azafrán y Cielo',notes:'Azafrán · Vainilla · Sándalo',price:'$9.50',cat:'calido',ac:'#C8A038',badge:'new',bg:'#302E22'},
+];
+
+// ── CARRITO COMPLETO ──────────────────────────────────────
+var cart = [];
+var cartCouponDiscount = 0;
+var cartCouponCode = '';
+var selectedProductColor = '#C4954A';
+
+function openCart(){
+  document.getElementById('cartOverlay').style.display='block';
+  renderCart();
+}
+function closeCart(){
+  document.getElementById('cartOverlay').style.display='none';
+}
+function addCart(name, price='$8.50'){
+  var existing = cart.find(i=>i.name===name);
+  if(existing){ existing.qty++; } else { cart.push({name,price,qty:1}); }
+  updateCartBadge();
+  renderCart();
+  showToast('✓ '+name+' · '+cart.reduce((s,i)=>s+i.qty,0)+' en carrito');
+  spawnConfetti();
+}
+function removeCartItem(name){
+  cart = cart.filter(i=>i.name!==name);
+  updateCartBadge();
+  renderCart();
+}
+function changeQty(name, delta){
+  var item = cart.find(i=>i.name===name);
+  if(item){
+    item.qty += delta;
+    if(item.qty <= 0) removeCartItem(name);
+    else { updateCartBadge(); renderCart(); }
+  }
+}
+function clearCart(){
+  cart=[];cartCouponDiscount=0;cartCouponCode='';
+  updateCartBadge();renderCart();showToast('Carrito vaciado');
+}
+function updateCartBadge(){
+  var total = cart.reduce((s,i)=>s+i.qty,0);
+  var badge = document.getElementById('cartCountNav');
+  if(badge){ badge.textContent=total; badge.style.display=total>0?'inline-flex':'none'; }
+}
+function parsePrice(p){ return parseFloat(p.replace('$','').replace(',','.')||0); }
+function renderCart(){
+  var itemsEl = document.getElementById('cartItems');
+  var emptyEl = document.getElementById('cartEmpty');
+  var summaryEl = document.getElementById('cartSummary');
+  var subtitle = document.getElementById('cartSubtitle');
+  if(!itemsEl) return;
+  var total = cart.reduce((s,i)=>s+i.qty,0);
+  subtitle.textContent = total+' producto'+(total!==1?'s':'');
+  if(cart.length===0){
+    itemsEl.style.display='none';
+    emptyEl.style.display='flex';
+    summaryEl.style.display='none';
+    return;
+  }
+  emptyEl.style.display='none';
+  itemsEl.style.display='block';
+  summaryEl.style.display='block';
+  var subtotal=0;
+  itemsEl.innerHTML=cart.map(item=>{
+    var p =parsePrice(item.price);
+    subtotal+=p*item.qty;
+    return `<div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid rgba(196,149,74,.08);">
+      <div style="width:44px;height:44px;border-radius:10px;background:rgba(196,149,74,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="24" height="28" viewBox="0 0 160 188" fill="none"><circle cx="80" cy="84" r="54" stroke="#C4954A" stroke-width="1" opacity=".4" fill="none"/><rect x="67" y="42" width="26" height="32" rx="3" fill="#C4954A" opacity=".75"/><line x1="80" y1="42" x2="80" y2="35" stroke="#7A5008" stroke-width="1.5" stroke-linecap="round"/><path d="M80 35 C76.5 22 77 9 80 -2 C83 9 83.5 22 80 35Z" fill="#D4A847" opacity=".9"/><path d="M18 84 L80 172 L142 84" stroke="#C4954A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:400;color:#F5EFE0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.name}</div>
+        <div style="font-size:11px;font-weight:300;color:#C4954A;margin-top:1px;">$${(p*item.qty).toFixed(2)}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <button onclick="changeQty('${item.name}',-1)" style="width:24px;height:24px;border-radius:50%;background:rgba(196,149,74,.1);border:1px solid rgba(196,149,74,.2);color:#C4954A;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;" onmouseover="this.style.background='rgba(196,149,74,.2)'" onmouseout="this.style.background='rgba(196,149,74,.1)'">−</button>
+        <span style="font-size:13px;font-weight:300;color:#F5EFE0;min-width:16px;text-align:center;">${item.qty}</span>
+        <button onclick="changeQty('${item.name}',1)" style="width:24px;height:24px;border-radius:50%;background:rgba(196,149,74,.1);border:1px solid rgba(196,149,74,.2);color:#C4954A;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;" onmouseover="this.style.background='rgba(196,149,74,.2)'" onmouseout="this.style.background='rgba(196,149,74,.1)'">+</button>
+      </div>
+      <button onclick="removeCartItem('${item.name}')" style="background:none;border:none;color:rgba(245,239,224,.25);font-size:16px;cursor:pointer;flex-shrink:0;padding:4px;transition:color .2s;" onmouseover="this.style.color='rgba(255,80,80,.7)'" onmouseout="this.style.color='rgba(245,239,224,.25)'">✕</button>
+    </div>`;
+  }).join('');
+  var discount = cartCouponDiscount>0? subtotal*(cartCouponDiscount/100):0;
+  var total2 = subtotal-discount;
+  document.getElementById('cartSubtotalAmt').textContent='$'+subtotal.toFixed(2);
+  document.getElementById('cartTotalAmt').textContent='$'+total2.toFixed(2);
+  var dr=document.getElementById('cartDiscountRow');
+  if(discount>0){
+    dr.style.display='flex';
+    document.getElementById('cartDiscountAmt').textContent='-$'+discount.toFixed(2)+' ('+cartCouponDiscount+'%)';
+  } else { dr.style.display='none'; }
+}
+function applyCouponCart(){
+  var code=(document.getElementById('cartCouponInput').value||'').toUpperCase().trim();
+  var activePct=parseInt(document.getElementById('discountPct')?.value||'15');
+  var activeCode=(document.getElementById('discountCode')?.value||'BIENVENIDA'+activePct).toUpperCase().trim();
+  var msg=document.getElementById('couponCartMsg');
+  if(code===activeCode||code==='VELUNISA15'||code==='BIENVENIDA15'){
+    cartCouponDiscount=activePct; cartCouponCode=code;
+    msg.style.display='block'; msg.style.color='rgba(196,149,74,.8)';
+    msg.textContent='✓ Código '+code+' aplicado — '+activePct+'% de descuento';
+    renderCart(); showToast('✓ Descuento del '+activePct+'% aplicado');
+  } else if(code===''){
+    msg.style.display='none';
+  } else {
+    msg.style.display='block'; msg.style.color='rgba(255,100,100,.7)';
+    msg.textContent='✗ Código no válido';
+    cartCouponDiscount=0; cartCouponCode='';
+  }
+}
+function checkoutCart(){
+  if(cart.length===0){showToast('Tu carrito está vacío');return;}
+  var wa = document.getElementById('waUrl')?.value||'593999999999';
+  var msg='Hola Velunisa! Quiero hacer un pedido:%0A%0A';
+  cart.forEach(i=>{ msg+='• '+i.name+' × '+i.qty+' = $'+(parsePrice(i.price)*i.qty).toFixed(2)+'%0A'; });
+  var sub=cart.reduce((s,i)=>s+parsePrice(i.price)*i.qty,0);
+  var disc=cartCouponDiscount>0? sub*(cartCouponDiscount/100):0;
+  msg+='%0A*Total: $'+(sub-disc).toFixed(2)+'*';
+  if(cartCouponCode) msg+=' (código '+cartCouponCode+')';
+  
+  var isGift = document.getElementById('cartIsGift')?.checked;
+  var giftMsg = document.getElementById('cartGiftMsg')?.value.trim();
+  if(isGift){
+    msg+='%0A%0A🎁 *Nota de regalo:* ' + encodeURIComponent(giftMsg ? '"'+giftMsg+'"' : '¡Es un regalo!');
+  }
+
+  msg+='%0A%0A¿Podrían confirmar disponibilidad y envío?';
+  window.open('https://wa.me/'+wa+'?text='+msg,'_blank');
+  spawnConfetti();
+}
+
+// ── HOVER PARTICLES en tarjetas ──
+document.addEventListener('mouseover', e=>{
+  var card = e.target.closest('.pcard');
+  if(card && !card._particleTimer){
+    card._particleTimer = setInterval(()=>{
+      if(!card.matches(':hover')){clearInterval(card._particleTimer);card._particleTimer=null;return;}
+      var p =document.createElement('div');
+      p.style.cssText=`position:absolute;width:${2+Math.random()*3}px;height:${2+Math.random()*3}px;
+        border-radius:50%;background:rgba(196,149,74,${.3+Math.random()*.4});
+        left:${20+Math.random()*60}%;bottom:${30+Math.random()*40}%;
+        pointer-events:none;z-index:10;
+        animation:particleDrift ${1.5+Math.random()*2}s ease-out forwards;`;
+      card.querySelector('.pimg').appendChild(p);
+      setTimeout(()=>p.remove(),3500);
+    },300);
+  }
+});
+
+function renderProducts(f){
+  var g=document.getElementById('prodGrid');
+  var list=f==='all'?products:products.filter(p=>p.cat===f);
+  g.innerHTML=list.map(p=>`
+    <div class="pcard" style="--ac:${p.ac}">
+      <div class="pimg" style="background:${p.bg}">
+        ${p.badge?`<div class="pbadge ${p.badge==='new'?'badge-new':'badge-pop'}">${p.badge==='new'?'Nuevo':'Popular'}</div>`:''}
+        <svg width="82" height="96" viewBox="0 0 160 188" fill="none">
+          <defs>
+            <linearGradient id="pvg${p.id}" x1="18" y1="78" x2="142" y2="172" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#DDB95A"/><stop offset="40%" stop-color="${p.ac}"/><stop offset="100%" stop-color="#C9A040"/>
+            </linearGradient>
+            <linearGradient id="pcg${p.id}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#DDB95A"/><stop offset="55%" stop-color="${p.ac}"/><stop offset="100%" stop-color="#7A5008"/>
+            </linearGradient>
+          </defs>
+          <circle cx="80" cy="84" r="54" stroke="${p.ac}" stroke-width="1" opacity=".38" fill="none"/>
+          <circle cx="30" cy="70" r="2" fill="${p.ac}" opacity=".6"/><circle cx="24" cy="86" r="1.5" fill="${p.ac}" opacity=".42"/><circle cx="30" cy="102" r="1.8" fill="${p.ac}" opacity=".52"/>
+          <rect x="67" y="42" width="26" height="32" rx="3" fill="url(#pcg${p.id})"/>
+          <line x1="80" y1="42" x2="80" y2="35" stroke="#6A4008" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M80 35 C76.5 22 77 9 80 -2 C83 9 83.5 22 80 35Z" fill="#C9A040" opacity=".88"/>
+          <circle cx="80" cy="-1" r="3.2" fill="#FFF0A0" opacity=".85"/>
+          <path d="M18 84 L80 172 L142 84" stroke="url(#pvg${p.id})" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <line x1="4" y1="84" x2="30" y2="84" stroke="${p.ac}" stroke-width="2.2" stroke-linecap="round" opacity=".78"/><line x1="130" y1="84" x2="156" y2="84" stroke="${p.ac}" stroke-width="2.2" stroke-linecap="round" opacity=".78"/>
+          <circle cx="80" cy="172" r="3.8" fill="#C9A040" opacity=".85"/><circle cx="80" cy="172" r="1.7" fill="#FFF0A0"/>
+        </svg>
+      </div>
+      <div class="pbody">
+        <div class="pnum">${p.num}</div>
+        <div class="pname">${p.name}</div>
+        <div class="pnotes">${p.notes}</div>
+        <div class="pfooter">
+          <div class="pprice">${p.price}</div>
+          <button class="padd" onclick="addCart('${p.name}','${p.price}')">+</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function filter(cat,btn){
+  document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');renderProducts(cat);
+}
+renderProducts('all');
+
+// ── CONFETTI ──
+function spawnConfetti(){
+  var colors=['#B8892E','#DDB95A','#5C7A68','#C9A040','#F0D98A'];
+  for(var i =0;i<8;i++){
+    var el =document.createElement('div');
+    el.className='confetti-piece';
+    el.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*50+20}%;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>0.5?'50%':'2px'};animation-delay:${Math.random()*.3}s;`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),900);
+  }
+}
+
+// ── MIXER ──
+var selectedNotes=[];
+function selectNote(btn,note){
+  if(btn.classList.contains('selected')){
+    btn.classList.remove('selected');
+    selectedNotes=selectedNotes.filter(n=>n!==note);
+  } else {
+    if(selectedNotes.length>=4){showToast('Máximo 4 notas permitidas');return;}
+    btn.classList.add('selected');selectedNotes.push(note);
+  }
+  var res =document.getElementById('mixResult');
+  if(selectedNotes.length>0){
+    res.style.display='block';
+    document.getElementById('mixResultText').textContent=selectedNotes.join(' · ');
+  } else {res.style.display='none';}
+}
+function clearMix(){
+  selectedNotes=[];
+  document.querySelectorAll('.note-pill').forEach(p=>p.classList.remove('selected'));
+  document.getElementById('mixResult').style.display='none';
+}
+function orderMix(){
+  if(selectedNotes.length<2){showToast('Selecciona al menos 2 notas');return;}
+  var aromaName = 'Blend Personalizado: ' + selectedNotes.join(' + ');
+  addCart(aromaName, '$12.00');
+  clearMix();
+}
+
+// ── COMENTARIOS ──
+var rating=5;
+var comments=[
+  {name:'Valentina M.',text:'Noche de Ámbar transformó mi sala. Cada vez que llego a casa y huele así, siento que entro a otro mundo.',date:'hace 2 días',stars:5},
+  {name:'Camila R.',text:'La calidad es incomparable. Jazmín de Medianoche es mi favorito absoluto. Dura mucho más de lo que esperaba.',date:'hace 5 días',stars:5},
+  {name:'Sofía L.',text:'Compré la colección completa y cada aroma me transporta. Copal Sagrado para meditar es simplemente perfecto.',date:'hace 1 semana',stars:5},
+];
+function renderComments(){
+  document.getElementById('commentsList').innerHTML=comments.map(c=>`
+    <div class="comment-item">
+      <div class="c-author">${c.name} ${'★'.repeat(c.stars)}</div>
+      <div class="c-text">${c.text}</div>
+      <div class="c-date">${c.date}</div>
+    </div>`).join('');
+  document.getElementById('ps3').textContent=comments.length;
+}
+function rateStar(n){
+  rating=n;
+  document.querySelectorAll('.star-btn').forEach((s,i)=>{
+    s.classList.toggle('active',i<n);
+  });
+}
+function submitComment(){
+  var name=document.getElementById('commentName').value.trim();
+  var text=document.getElementById('commentText').value.trim();
+  if(!name||!text){showToast('Por favor completa nombre y comentario');return;}
+  comments.unshift({name,text,date:'Ahora mismo',stars:rating});
+  renderComments();
+  document.getElementById('commentName').value='';
+  document.getElementById('commentText').value='';
+  showToast('✓ Gracias por tu reseña, '+name);
+  spawnConfetti();
+  addPanelMessage('Reseña',name+': '+text.substring(0,80)+(text.length>80?'...':''));
+}
+renderComments();
+
+// ── SUGERENCIAS ──
+var selectedTags=[];
+function toggleTag(btn){btn.classList.toggle('sel');var tag=btn.textContent;if(btn.classList.contains('sel'))selectedTags.push(tag);else selectedTags=selectedTags.filter(t=>t!==tag);}
+function submitSuggest(){
+  var text=document.getElementById('suggestText').value.trim();
+  if(!text){showToast('Escribe tu sugerencia');return;}
+  showToast('✓ Sugerencia enviada · ¡Gracias!');
+  document.getElementById('suggestText').value='';
+  var count=parseInt(document.getElementById('ps4').textContent)+1;
+  document.getElementById('ps4').textContent=count;
+  addPanelMessage('Sugerencia',(selectedTags.join(', ')||'General')+': '+text.substring(0,80));
+}
+function submitQuestion(){
+  var text=document.getElementById('questionText').value.trim();
+  if(!text){showToast('Escribe tu pregunta');return;}
+  showToast('✓ Pregunta recibida · Te respondemos en 24h');
+  document.getElementById('questionText').value='';
+  addPanelMessage('Pregunta',text.substring(0,120));
+}
+
+// ── FAQ ──
+function toggleFaq(btn){
+  var ans=btn.nextElementSibling;
+  var icon=btn.querySelector('.faq-icon');
+  var isOpen=ans.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(a=>a.classList.remove('open'));
+  document.querySelectorAll('.faq-icon').forEach(i=>i.textContent='+');
+  if(!isOpen){ans.classList.add('open');icon.textContent='−';}
+}
+
+// ── REGISTRO ──
+function switchTab(tab){
+  document.getElementById('tabReg').classList.toggle('active',tab==='reg');
+  document.getElementById('tabLogin').classList.toggle('active',tab==='login');
+  document.getElementById('formReg').style.display=tab==='reg'?'block':'none';
+  document.getElementById('formLogin').style.display=tab==='login'?'block':'none';
+}
+// handleRegister and handleLogin logic are now managed by Firebase in the module below
+
+// ── PANEL ──
+var panelEsencias=['Vainilla Negra','Sándalo Místico','Rosa Búlgara','Copal Sagrado'];
+function renderEsencias(){
+  document.getElementById('esenciaList').innerHTML=panelEsencias.map((e,i)=>`
+    <div class="esencia-item">
+      <span class="esencia-name">${e}</span>
+      <button class="esencia-del" onclick="delEsencia(${i})">✕</button>
+    </div>`).join('');
+}
+function addEsencia(){
+  var name =document.getElementById('newEsencia').value.trim();
+  if(!name){showToast('Escribe el nombre de la esencia');return;}
+  panelEsencias.push(name);renderEsencias();
+  document.getElementById('newEsencia').value='';
+  showToast('✓ Esencia "'+name+'" agregada');
+}
+function delEsencia(i){panelEsencias.splice(i,1);renderEsencias();showToast('Esencia eliminada');}
+renderEsencias();
+
+// Messages handled by new inbox system above
+
+function setDiscount(pct){
+  document.getElementById('discountPct').value = pct;
+  var code = 'BIENVENIDA'+pct;
+  document.getElementById('discountCode').value = code;
+  // highlight active button
+  document.querySelectorAll('[onclick^="setDiscount"]').forEach(b=>{
+    b.style.fontWeight = b.getAttribute('onclick').includes('('+pct+')')? '600':'400';
+    b.style.background = b.getAttribute('onclick').includes('('+pct+')')? 'rgba(196,149,74,.22)':'rgba(196,149,74,.08)';
+  });
+}
+function applyDiscount(){
+  var pct = document.getElementById('discountPct').value;
+  var code = document.getElementById('discountCode').value;
+  var days = document.getElementById('discountDays').value;
+  document.getElementById('discountStatus').textContent = '✓ Bono activo: '+code+' — '+pct+'% por '+days+' días';
+  showToast('✓ Bono actualizado: '+pct+'% con código '+code.toUpperCase());
+}
+// ── PANEL TABS ────────────────────────────────────────────
+function switchPanelTab(tab){
+  ['dashboard','catalog','messages','redes'].forEach(t=>{
+    var btn=document.getElementById('ptab-'+t);
+    var content=document.getElementById('ptab-'+t+'-content');
+    var isActive=t===tab;
+    if(btn){ btn.style.background=isActive?'#C4954A':'transparent'; btn.style.color=isActive?'#1C1410':'rgba(245,239,224,.45)'; btn.style.fontWeight=isActive?'600':'400'; }
+    if(content) content.style.display=isActive?'block':'none';
+    // dashboard sections are in the main panel div (no separate content div)
+    var mainSecs=document.querySelectorAll('.panel > .panel-section');
+    mainSecs.forEach(s=>s.style.display=tab==='dashboard'?'block':'none');
+  });
+  if(tab==='messages'){ document.getElementById('msgBadge').style.display='none'; renderInbox('all'); }
+  if(tab==='catalog') renderPanelProductList();
+  if(tab==='redes') renderSocialPreview();
+}
+
+// ── CATALOG MANAGEMENT ────────────────────────────────────
+function selectColor(hex, el){
+  selectedProductColor=hex;
+  document.getElementById('newProdColorHex').value=hex;
+  document.querySelectorAll('[onclick^="selectColor"]').forEach(e=>e.style.border='2px solid transparent');
+  if(el) el.style.border='2px solid #F5EFE0';
+}
+function addProductFromPanel(){
+  var name =document.getElementById('newProdName').value.trim();
+  var notes=document.getElementById('newProdNotes').value.trim();
+  var price=document.getElementById('newProdPrice').value.trim()||'$8.50';
+  var cat=document.getElementById('newProdCat').value;
+  var badge =document.getElementById('newProdBadge').value||null;
+  var acHex=document.getElementById('newProdColorHex').value||selectedProductColor;
+  if(!name){showToast('Escribe el nombre del aroma');return;}
+  if(!notes){showToast('Escribe las notas aromáticas');return;}
+  var newProd={id:products.length+1,num:String(products.length+1).padStart(2,'0'),name,notes,price,cat,ac:acHex,badge,bg:'#2C2418'};
+  products.push(newProd);
+  renderProducts('all');
+  document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));
+  document.querySelector('.ftab').classList.add('active');
+  renderPanelProductList();
+  document.getElementById('prodCountPanel').textContent=products.length;
+  document.getElementById('ps1') && (document.getElementById('ps1').textContent=products.length);
+  // clear form
+  ['newProdName','newProdNotes','newProdPrice'].forEach(id=>document.getElementById(id).value='');
+  showToast('✓ "'+name+'" agregado al catálogo');
+  spawnConfetti();
+  addPanelMessage('Catálogo','Nuevo producto: '+name+' ('+cat+')');
+}
+function renderPanelProductList(){
+  var el =document.getElementById('panelProdList');
+  if(!el)return;
+  el.innerHTML=products.slice().reverse().map((p,i)=>`
+    <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(196,149,74,.04);border:1px solid rgba(196,149,74,.1);border-radius:8px;">
+      <div style="width:8px;height:8px;border-radius:50%;background:${p.ac};flex-shrink:0;"></div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:12px;font-weight:300;color:#F5EFE0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
+        <div style="font-size:9.5px;color:rgba(196,149,74,.55);">${p.price} · ${p.cat}</div>
+      </div>
+      <button onclick="removeProduct(${p.id})" style="background:none;border:none;color:rgba(245,239,224,.25);font-size:14px;cursor:pointer;transition:color .2s;" onmouseover="this.style.color='rgba(255,80,80,.7)'" onmouseout="this.style.color='rgba(245,239,224,.25)'">✕</button>
+    </div>`).join('');
+}
+function removeProduct(id){
+  var idx=products.findIndex(p=>p.id===id);
+  if(idx>-1){ var n=products[idx].name; products.splice(idx,1); renderProducts('all'); renderPanelProductList(); document.getElementById('prodCountPanel').textContent=products.length; showToast('"'+n+'" eliminado del catálogo'); }
+}
+
+// ── INBOX ─────────────────────────────────────────────────
+var allMessages=[];
+var currentMsgFilter='all';
+function addPanelMessage(type,text){
+  allMessages.unshift({type,text,time:new Date().toLocaleTimeString(),read:false});
+  var unread=allMessages.filter(m=>!m.read).length;
+  var badge =document.getElementById('msgBadge');
+  if(badge&&unread>0) badge.style.display='block';
+  renderInbox(currentMsgFilter);
+}
+function filterMsgs(type,btn){
+  currentMsgFilter=type;
+  document.querySelectorAll('[id^="mf-"]').forEach(b=>{
+    b.style.background='transparent';b.style.color='rgba(245,239,224,.45)';b.style.fontWeight='400';
+    b.style.border='1px solid rgba(196,149,74,.2)';
+  });
+  if(btn){btn.style.background='#C4954A';btn.style.color='#1C1410';btn.style.fontWeight='600';btn.style.border='none';}
+  renderInbox(type);
+}
+function renderInbox(filter){
+  var el =document.getElementById('panelInbox');
+  if(!el)return;
+  var msgs=filter==='all'?allMessages:allMessages.filter(m=>m.type===filter);
+  allMessages.forEach(m=>m.read=true);
+  document.getElementById('msgBadge').style.display='none';
+  if(msgs.length===0){
+    el.innerHTML='<div style="font-size:12px;font-weight:300;color:rgba(245,239,224,.3);padding:20px;text-align:center;">No hay mensajes en esta categoría</div>';
+    return;
+  }
+  el.innerHTML=msgs.map((m,i)=>`
+    <div style="padding:12px 14px;background:rgba(196,149,74,.04);border:1px solid rgba(196,149,74,.1);border-radius:10px;margin-bottom:6px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+        <div style="font-size:9px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(196,149,74,.7);">${m.type}</div>
+        <div style="font-size:9px;color:rgba(245,239,224,.28);">${m.time}</div>
+      </div>
+      <div style="font-size:12px;font-weight:300;color:rgba(245,239,224,.65);line-height:1.5;">${m.text}</div>
+      <button onclick="replyMsg(${i})" style="margin-top:8px;background:transparent;border:1px solid rgba(196,149,74,.2);color:rgba(196,149,74,.6);font-family:'Jost',sans-serif;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;padding:5px 12px;border-radius:100px;cursor:pointer;transition:all .2s;" onmouseover="this.style.borderColor='#C4954A';this.style.color='#C4954A'" onmouseout="this.style.borderColor='rgba(196,149,74,.2)';this.style.color='rgba(196,149,74,.6)'">Responder vía WhatsApp</button>
+    </div>`).join('');
+}
+function replyMsg(idx){
+  var m=allMessages[idx];
+  var wa=document.getElementById('waUrl')?.value||'593999999999';
+  window.open('https://wa.me/'+wa+'?text=Hola!%20En%20respuesta%20a%20tu%20'+encodeURIComponent(m.type)+'.%20','_blank');
+}
+function clearMessages(){ allMessages=[]; renderInbox('all'); showToast('Bandeja limpiada'); }
+
+// ── SOCIAL LINKS ──────────────────────────────────────────
+function updateSocialLinks(){
+  var ig=document.getElementById('igUrl')?.value||'velunisa.ec';
+  var wa=document.getElementById('waUrl')?.value||'593999999999';
+  var waMsg=encodeURIComponent(document.getElementById('waMsg')?.value||'Hola Velunisa');
+  var tt=document.getElementById('ttUrl')?.value||'velunisa';
+  var email=document.getElementById('emailUrl')?.value||'hola@velunisa.com';
+  // Update floating bar
+  var igBtn=document.getElementById('ig-btn');
+  if(igBtn) igBtn.href='https://instagram.com/'+ig;
+  document.querySelectorAll('a[title="WhatsApp"]').forEach(a=>{ a.href='https://wa.me/'+wa+'?text='+waMsg; });
+  document.querySelectorAll('a[title="TikTok"]').forEach(a=>{ a.href='https://tiktok.com/@'+tt; });
+  document.querySelectorAll('a[title="Email"]').forEach(a=>{ a.href='mailto:'+email; });
+  renderSocialPreview();
+}
+function renderSocialPreview(){
+  var el=document.getElementById('socialPreview');
+  if(!el)return;
+  var ig=document.getElementById('igUrl')?.value||'velunisa.ec';
+  var wa=document.getElementById('waUrl')?.value||'593999999999';
+  var tt=document.getElementById('ttUrl')?.value||'velunisa';
+  var email=document.getElementById('emailUrl')?.value||'hola@velunisa.com';
+  el.innerHTML=[
+    {icon:'📷',label:'Instagram',url:'https://instagram.com/'+ig,color:'#C4954A'},
+    {icon:'💬',label:'WhatsApp',url:'https://wa.me/'+wa,color:'#25D366'},
+    {icon:'🎵',label:'TikTok',url:'https://tiktok.com/@'+tt,color:'#ff0050'},
+    {icon:'✉️',label:'Email',url:'mailto:'+email,color:'#C4954A'},
+  ].map(s=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(196,149,74,.04);border:1px solid rgba(196,149,74,.1);border-radius:8px;">
+      <span style="font-size:16px;">${s.icon}</span>
+      <div style="flex:1;">
+        <div style="font-size:10px;font-weight:500;color:${s.color};margin-bottom:1px;">${s.label}</div>
+        <div style="font-size:9.5px;color:rgba(245,239,224,.35);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${s.url}</div>
+      </div>
+      <a href="${s.url}" target="_blank" style="font-size:10px;color:rgba(196,149,74,.5);text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#C4954A'" onmouseout="this.style.color='rgba(196,149,74,.5)'">↗</a>
+    </div>`).join('');
+}
+
+function openPanel(){
+  var pwd = prompt('Ingresa la clave de administrador:');
+  if(pwd === null) return;
+  if(pwd === 'velunisa2025'){
+    document.getElementById('panelOverlay').classList.add('open');
+    showToast('✓ Bienvenida al panel de control');
+  } else {
+    showToast('✗ Clave incorrecta · Acceso denegado');
+    document.getElementById('navbar').style.animation = 'shake .4s ease';
+    setTimeout(()=>document.getElementById('navbar').style.animation='',500);
+  }
+}
+function closePanel(e){if(!e||e.target===document.getElementById('panelOverlay'))document.getElementById('panelOverlay').classList.remove('open');}
+
+// ── MODAL BONO ──
+function openBonoModal(){
+  // Actualizar modal con valores dinámicos del panel
+  var pct = parseInt(document.getElementById('discountPct')?.value||'15');
+  var code = (document.getElementById('discountCode')?.value||'BIENVENIDA'+pct).toUpperCase().replace(/\s/g,'');
+  var days = parseInt(document.getElementById('discountDays')?.value||'30');
+  document.getElementById('couponCodeDisplay').textContent = code;
+  document.getElementById('couponLblDisplay').textContent = pct+'% de descuento · Primera compra · '+days+' días';
+  document.getElementById('bonoHeroBadge').textContent = pct+'% OFF';
+  document.getElementById('bonoHeroText').textContent = 'Primera compra · Regístrate y obtén tu código de descuento instantáneo + kit de bienvenida gratis';
+  document.getElementById('bonoAuthPct').textContent = pct+'% en tu primera compra';
+  document.getElementById('bonoAuthLbl').textContent = 'Código automático al registrarte. Válido '+days+' días.';
+  document.getElementById('bonoRegCode').innerHTML = 'Al registrarte recibes tu código <strong style="color:var(--gold)">'+code+'</strong> al instante';
+  document.getElementById('bonoModal').classList.add('open');
+}
+function closeBonoModal(){document.getElementById('bonoModal').classList.remove('open');}
+document.getElementById('bonoModal').addEventListener('click',e=>{if(e.target===document.getElementById('bonoModal'))closeBonoModal();});
+
+// ── NEWSLETTER ──
+function handleNewsletter(e){
+  e.preventDefault();
+  showToast('✓ ¡Bienvenida al círculo Velunisa!');
+  spawnConfetti();e.target.reset();
+}
+
+
+// ── ALUNA AI CHAT (Simulación de Aprendizaje) ─────────────────
+var alunaState = { step: 'ask_name', userName: '', history: [], lastRec: null };
+var botTyping = false;
+
+function toggleAluna(){
+  var chat = document.getElementById('aluna-chat');
+  var isOpen = chat.style.display==='flex';
+  chat.style.display = isOpen ? 'none' : 'flex';
+  if(!isOpen){
+    setTimeout(()=>document.getElementById('aluna-input').focus(), 100);
+  }
+}
+
+function sendAlunaMsg(){
+  if(botTyping) return;
+  var input = document.getElementById('aluna-input');
+  var text = input.value.trim();
+  if(!text) return;
+
+  appendAlunaMsg(text, 'user');
+  input.value = '';
+  alunaState.history.push({role: 'user', content: text});
+
+  botTyping = true;
+  var typingEl = document.getElementById('aluna-typing');
+  var msgsEl = document.getElementById('aluna-msgs');
+  msgsEl.appendChild(typingEl);
+  typingEl.style.display = 'block';
+  msgsEl.scrollTop = msgsEl.scrollHeight;
+
+  var delay = 1200 + Math.random() * 1500;
+  setTimeout(()=>{
+    var response = processAlunaLogic(text.toLowerCase());
+    typingEl.style.display = 'none';
+    appendAlunaMsg(response, 'aluna');
+    alunaState.history.push({role: 'aluna', content: response});
+    botTyping = false;
+  }, delay);
+}
+
+function appendAlunaMsg(text, role){
+  var msgsEl = document.getElementById('aluna-msgs');
+  var msgDiv = document.createElement('div');
+  msgDiv.className = 'msg-bubble msg-' + role;
+  msgDiv.innerHTML = text;
+  msgsEl.insertBefore(msgDiv, document.getElementById('aluna-typing'));
+  msgsEl.scrollTop = msgsEl.scrollHeight;
+}
+
+function processAlunaLogic(text){
+  if(alunaState.step === 'ask_name'){
+    var nameMatch = text.match(/(?:soy|me llamo|mi nombre es|soy la)\s+([a-záéíóúñ]+)/i) || [null, text.split(' ')[0]];
+    var name = nameMatch[1] || 'Amante de los aromas';
+    name = name.charAt(0).toUpperCase() + name.slice(1);
+    alunaState.userName = name;
+    alunaState.step = 'chat';
+    return `¡Un placer conocerte, ${name}! ✨ Registro cada experiencia en mi memoria algorítmica para aprender más sobre las preferencias olfativas. ¿En qué te puedo ayudar hoy? Puedo recomendarte aromas según cómo te sientas o resolver dudas.`;
+  }
+
+  var response = '';
+  var found = false;
+
+  if(text.includes('dormir') || text.includes('insomnio') || text.includes('noche') || text.includes('relajar') || text.includes('ansiedad')){
+    response = `He analizado tus palabras. ${alunaState.userName}, para calmar el sistema nervioso, mis datos sugieren Lavanda y Manzanilla. Te recomiendo <strong>Umbral Lunar</strong>. ¿Te gustaría que lo agregue directamente a tu carrito? 🛒`;
+    alunaState.lastRec = 'Umbral Lunar'; 
+    found = true;
+  }
+  else if(text.includes('meditar') || text.includes('yoga') || text.includes('paz') || text.includes('espiritual') || text.includes('limpiar')){
+    response = `Si buscas algo místico para profundizar tus rituales, he aprendido de mis clientes que el Copal limpia el ambiente de manera asombrosa. Te sugiero <strong>Copal Sagrado</strong>. ¿Te lo agrego al carrito? 🌿`;
+    alunaState.lastRec = 'Copal Sagrado';
+    found = true;
+  }
+  else if(text.includes('energía') || text.includes('trabajar') || text.includes('mañana') || text.includes('concentrar') || text.includes('estudio')){
+    response = `Analizando tu necesidad de enfoque... Los cítricos son activadores neuronales y ayudan muchísimo. <strong>Limón y Viento</strong> o <strong>Salvia Encendida</strong> te darán esa claridad extra. ¿Probamos añadiendo Limón y Viento a tu carrito? 🍋`;
+    alunaState.lastRec = 'Limón y Viento';
+    found = true;
+  }
+  else if(text.includes('romantico') || text.includes('pareja') || text.includes('amor') || text.includes('cita') || text.includes('dulce')){
+    response = `Sensual y cautivador. ¡Me encanta! Según mi base de datos de emociones que estoy perfeccionando, fascina usar <strong>Noche de Ámbar</strong> o <strong>Tierra en Flor</strong> para esos momentos. Son fragancias muy magnéticas. 🔥 ¿Qué opinas, lo agregamos?`;
+    alunaState.lastRec = 'Noche de Ámbar';
+    found = true;
+  }
+  else if((text.includes('si') || text.includes('agrega') || text.includes('quiero') || text.includes('claro') || text.includes('por favor') || text.includes('comprar')) && alunaState.lastRec){
+    addCart(alunaState.lastRec, '$8.50');
+    var rec = alunaState.lastRec;
+    alunaState.lastRec = null; 
+    return `¡Hecho, ${alunaState.userName}! He añadido <strong>${rec}</strong> a tu carrito con la velocidad de la luz. ⚡ Dime, ¿tienes alguna otra consulta?`;
+  }
+  else if(text.includes('no') && alunaState.lastRec) {
+    alunaState.lastRec = null;
+    return `Entendido. Cada "no" también me ayuda enormemente a aprender mejor tus gustos descartando variables. ¿Qué otra emoción o vibra estás buscando en tu espacio?`;
+  }
+  else if(text.includes('dura') || text.includes('tiempo')){
+    response = `Según las especificaciones de Velunisa que tengo memorizadas, cada wax melt te acompaña por unas 8 a 12 horas seguidas de fragancia intensa. 🕯️ ¡Rinden muchísimo!`;
+    found = true;
+  }
+  else if(text.includes('envio') || text.includes('enviar') || text.includes('llega') || text.includes('guayaquil') || text.includes('quito')){
+    response = `Tengo en mis registros que llegamos a todo el Ecuador. En ciudades principales suele ser en 24/48h. ¡Ah! Y si pides más de $30 el envío es gratis. 📦`;
+    found = true;
+  }
+  else if(text.includes('crear') || text.includes('personalizado') || text.includes('mezcla') || text.includes('mia')){
+    response = `Hacer blends es mi parte favorita. En la sección "Crea tu aroma" puedes unir hasta 4 notas. ¡Anímate a crear una fórmula única que refleje tu personalidad, ${alunaState.userName}! 🧪`;
+    found = true;
+  }
+  else if(text.includes('gracias')){
+    response = `¡A ti, ${alunaState.userName}! Cada conversación me ayuda a ser un modelo analítico más empático e intuitivo. Estaré aquí flotando si me necesitas. ✨`;
+    found = true;
+  }
+  else if(text.includes('quien eres') || text.includes('que eres') || text.includes('eres real') || text.includes('persona')){
+    response = `Soy Aluna, una inteligencia artificial sensorial. 😊 Aunque estoy hecha de código y algoritmos informáticos, aprendo orgánicamente de las interacciones humanas para conectar contigo y ayudarte a transformar tus espacios emocionales. ¿Qué te trae por aquí?`;
+    found = true;
+  }
+
+  if(!found){
+    var fallbacks = [
+      `Qué interesante, ${alunaState.userName}. Mi modelo perceptivo aún está procesando eso. Cada vez que me escribes algo nuevo, ¡amplío mi conocimiento olfativo! ¿Podrías describir con otras palabras el tipo de aroma o el efecto que buscas en ti?`,
+      `Mmm, déjame analizarlo. 💭 Como soy una alquimista digital que aprende de absolutamente todos los clientes, me ayuda mucho que hables de cómo te "quieres sentir" (ej: "relajada", "enfocada"). ¿Lo intentamos de nuevo enfocado en la emoción?`,
+      `Esa es una perspectiva fascinante. Sigo aprendiendo a interpretar esas peticiones en mi entrenamiento. Por si acaso, <strong>Noche de Ámbar</strong> es el más popular estadísticamente en mis datos. ¿Te gustaría saber más de él o cambiar de tema?`
+    ];
+    response = fallbacks[Math.floor(Math.random() * fallbacks.length)];
+  }
+
+  return response;
+}
+
+// ── QUIZ DE AROMAS ──────────────────────────────────────────────
+var quizQuestions = [
+  {
+    q: "¿En qué espacio quieres usar tu wax melt?",
+    sub: "El ambiente donde viviras el aroma.",
+    opts: [
+      {icon:"🛏️", label:"Dormitorio", val:"sleep"},
+      {icon:"🛋️", label:"Sala / estar", val:"relax"},
+      {icon:"🧘", label:"Meditación / yoga", val:"zen"},
+      {icon:"💼", label:"Oficina / trabajo", val:"focus"},
+    ]
+  },
+  {
+    q: "¿Para qué necesitas el aroma principalmente?",
+    sub: "Tu intención define tu fragancia.",
+    opts: [
+      {icon:"😴", label:"Dormir mejor", val:"sleep"},
+      {icon:"⚡", label:"Enfocarme y concentrarme", val:"focus"},
+      {icon:"🌿", label:"Relajarme y desestresarme", val:"relax"},
+      {icon:"✨", label:"Ritual y energía positiva", val:"zen"},
+    ]
+  },
+  {
+    q: "¿En qué quieres enfocarte con este aroma?",
+    sub: "Cada fragancia tiene un propósito.",
+    opts: [
+      {icon:"💖", label:"Amor propio y bienestar", val:"floral"},
+      {icon:"🔥", label:"Pasión y sensualidad", val:"warm"},
+      {icon:"🌙", label:"Calma y paz interior", val:"sleep"},
+      {icon:"🌱", label:"Conexión con la naturaleza", val:"fresh"},
+    ]
+  },
+  {
+    q: "¿Qué familia de aromas te atrae más?",
+    sub: "Confía en tu instinto aromático.",
+    opts: [
+      {icon:"🌸", label:"Flores y dulzura", val:"floral"},
+      {icon:"🌲", label:"Madera y tierra", val:"woody"},
+      {icon:"🍊", label:"Cítrico y fresco", val:"fresh"},
+      {icon:"🕯️", label:"Especiado y cálido", val:"warm"},
+    ]
+  },
+  {
+    q: "¿Cuándo sueles encender tu aroma?",
+    sub: "El momento perfecto existe para cada fragancia.",
+    opts: [
+      {icon:"🌅", label:"Mañanas — al empezar el día", val:"focus"},
+      {icon:"☀️", label:"Tarde — en mis pausas", val:"fresh"},
+      {icon:"🌙", label:"Noche — al relajarme", val:"sleep"},
+      {icon:"🎴", label:"En mis rituales personales", val:"zen"},
+    ]
+  }
+];
+
+var quizMap = {
+  sleep:  {name:"Umbral Lunar",         notes:"Lavanda · Manzanilla · Vainilla",    desc:"Tu espacio de calma. Diseñado para acompañar el descanso y apagar el ruido del mundo. Dejas entrar la noche y sueltas el día."},
+  focus:  {name:"Salvia Encendida",     notes:"Salvia · Eucalipto · Romero",        desc:"Claridad en cada respiración. Este aroma activa la mente sin agitarla — perfecto para las horas donde necesitas que todo fluya."},
+  relax:  {name:"Sueño Lunar",          notes:"Lavanda · Manzanilla · Vainilla",    desc:"El aroma del alivio. Para esos momentos donde el cuerpo pide pausa y la mente necesita soltar. Bienvenida a casa."},
+  zen:    {name:"Copal Sagrado",        notes:"Copal · Sándalo · Incienso",         desc:"El aroma de lo sagrado. Abre el espacio para la práctica, la meditación y la conexión contigo misma. Silencio que se huele."},
+  floral: {name:"Tierra en Flor",       notes:"Rosa búlgara · Jazmín · Miel",       desc:"Como un jardín secreto que solo tú conoces. Romántico, íntimo, femenino. Para los días en que quieres sentirte completamente tú."},
+  warm:   {name:"Noche de Ámbar",       notes:"Vainilla · Sándalo · Ámbar",         desc:"Sensual, profundo, magnético. El aroma que convierte cualquier espacio en un lugar donde quieres quedarte para siempre."},
+  fresh:  {name:"Limón y Viento",       notes:"Limón · Verbena · Jengibre",         desc:"Energía limpia y luminosa. Para los días en que necesitas un reset aromático — claridad, frescura y ese impulso de empezar."},
+  woody:  {name:"Raíz y Cedro",         notes:"Cedro · Vetiver · Pino",             desc:"Lo que permanece cuando todo lo demás cambia. Profundo, firme y orgánico. Para encontrar el suelo bajo tus pies."},
+};
+
+var qStep = 0, qScores = {sleep:0,focus:0,relax:0,zen:0,floral:0,warm:0,fresh:0,woody:0};
+var quizResultProduct = '';
+
+function renderQuiz(){
+  var q = quizQuestions[qStep];
+  document.getElementById('qStepLabel').textContent = 'Pregunta '+(qStep+1)+' de '+quizQuestions.length;
+  document.getElementById('qProgressBar').style.width = ((qStep/quizQuestions.length)*100)+'%';
+  document.getElementById('qQuestion').textContent = q.q;
+  document.getElementById('qSubtext').textContent = q.sub;
+  // Dots
+  for(var i =1;i<=5;i++){
+    var d = document.getElementById('qd'+i);
+    d.style.background = i<=qStep? '#C4954A' : i==qStep+1? 'rgba(196,149,74,.5)' : 'rgba(196,149,74,.2)';
+    d.style.width = i==qStep+1? '20px' : '8px';
+    d.style.borderRadius = i==qStep+1? '4px' : '50%';
+  }
+  // Options
+  document.getElementById('qOptions').innerHTML = q.opts.map(o=>`
+    <button onclick="selectAnswer('${o.val}')" style="
+      padding:16px 14px;border-radius:14px;border:1px solid rgba(196,149,74,.15);
+      background:rgba(196,149,74,.04);cursor:pointer;transition:all .25s;
+      font-family:'Jost',sans-serif;font-size:12px;color:rgba(245,239,224,.75);
+      display:flex;align-items:center;gap:10px;text-align:left;
+    " onmouseover="this.style.borderColor='rgba(196,149,74,.5)';this.style.background='rgba(196,149,74,.09)';this.style.color='#F5EFE0';"
+       onmouseout="this.style.borderColor='rgba(196,149,74,.15)';this.style.background='rgba(196,149,74,.04)';this.style.color='rgba(245,239,224,.75)';">
+      <span style="font-size:22px;flex-shrink:0;">${o.icon}</span>
+      <span style="font-weight:300;line-height:1.3;">${o.label}</span>
+    </button>
+  `).join('');
+  document.getElementById('quizContainer').style.display='block';
+  document.getElementById('quizResult').style.display='none';
+}
+
+function selectAnswer(val){
+  qScores[val] = (qScores[val]||0) + 2;
+  // Bonus secundario
+  var bonuses={sleep:['relax'],focus:['fresh'],relax:['sleep','floral'],zen:['woody'],floral:['warm'],warm:['floral'],fresh:['focus'],woody:['zen']};
+  (bonuses[val]||[]).forEach(b=>qScores[b]=(qScores[b]||0)+1);
+
+  qStep++;
+  if(qStep < quizQuestions.length){
+    // Animate out/in
+    var container = document.getElementById('quizContainer');
+    container.style.opacity='0';container.style.transform='translateX(20px)';
+    setTimeout(()=>{
+      renderQuiz();
+      container.style.transition='none';
+      container.style.opacity='0';container.style.transform='translateX(-20px)';
+      setTimeout(()=>{
+        container.style.transition='opacity .35s ease,transform .35s ease';
+        container.style.opacity='1';container.style.transform='translateX(0)';
+      },20);
+    },200);
+  } else {
+    showResult();
+  }
+}
+
+function showResult(){
+  var top = Object.entries(qScores).sort((a,b)=>b[1]-a[1])[0][0];
+  var res = quizMap[top];
+  quizResultProduct = res.name;
+  document.getElementById('qProgressBar').style.width='100%';
+  document.getElementById('qStepLabel').textContent='¡Tu aroma perfecto!';
+  for(var i =1;i<=5;i++) document.getElementById('qd'+i).style.background='#C4954A';
+
+  document.getElementById('qResultName').textContent = res.name;
+  document.getElementById('qResultNotes').textContent = res.notes;
+  document.getElementById('qResultDesc').textContent = res.desc;
+
+  // Mini isotipo SVG
+  document.getElementById('qResultIcon').innerHTML = `<svg viewBox="0 0 160 188" fill="none" width="80" height="90">
+    <circle cx="80" cy="84" r="54" stroke="#C4954A" stroke-width="1" opacity=".55" fill="none"/>
+    <circle cx="30" cy="70" r="2" fill="#C4954A" opacity=".7"/>
+    <circle cx="24" cy="86" r="1.5" fill="#C4954A" opacity=".5"/>
+    <circle cx="30" cy="102" r="1.8" fill="#C4954A" opacity=".6"/>
+    <rect x="67" y="42" width="26" height="32" rx="3" fill="#C4954A" opacity=".85"/>
+    <line x1="80" y1="42" x2="80" y2="35" stroke="#7A5008" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M80 35 C76.5 22 77 9 80 -2 C83 9 83.5 22 80 35Z" fill="#D4A847" opacity=".95"/>
+    <circle cx="80" cy="-1" r="3.5" fill="#F5EFE0" opacity=".9"/>
+    <path d="M18 84 L80 172 L142 84" stroke="#C4954A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <line x1="4" y1="84" x2="30" y2="84" stroke="#C4954A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="130" y1="84" x2="156" y2="84" stroke="#C4954A" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="80" cy="172" r="4" fill="#D4A847" opacity=".9"/>
+    <circle cx="80" cy="172" r="1.8" fill="#F5EFE0"/>
+  </svg>`;
+
+  document.getElementById('quizContainer').style.opacity='0';
+  setTimeout(()=>{
+    document.getElementById('quizContainer').style.display='none';
+    var r = document.getElementById('quizResult');
+    r.style.display='block';r.style.opacity='0';r.style.transform='scale(.96)';
+    setTimeout(()=>{
+      r.style.transition='opacity .5s ease,transform .5s ease';
+      r.style.opacity='1';r.style.transform='scale(1)';
+    },20);
+    spawnConfetti();
+  },200);
+}
+
+function restartQuiz(){
+  qStep=0;
+  qScores={sleep:0,focus:0,relax:0,zen:0,floral:0,warm:0,fresh:0,woody:0};
+  quizResultProduct='';
+  renderQuiz();
+}
+
+renderQuiz();
+
+// Add quiz to nav
+document.querySelector('.nav-menu').insertAdjacentHTML('afterbegin','<li><a href="#quiz-aromas">Quiz aromático</a></li>');
+
+// ── BONO AUTO ──
+setTimeout(()=>openBonoModal(),3500);
+
+// addCart is defined above
+</script>
+
+<!-- ── FIREBASE INTEGRATION ── -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-auth.js";
+  import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCm7ydRIhgjzMkVzIDh_1OICHh6gTRsI4w",
+    authDomain: "velunisa.firebaseapp.com",
+    projectId: "velunisa",
+    storageBucket: "velunisa.firebasestorage.app",
+    messagingSenderId: "427864686169",
+    appId: "1:427864686169:web:50b737537caa00638e3b48"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  window.handleRegister = async function() {
+    const name = document.querySelector('#formReg input[type="text"]').value;
+    const email = document.querySelector('#formReg input[type="email"]').value;
+    const password = document.querySelector('#formReg input[type="password"]').value;
+    const city = document.querySelectorAll('#formReg input[type="text"]')[1].value;
+    const terms = document.querySelector('#formReg input[type="checkbox"]').checked;
+
+    if(!name || !email || !password || !city) { window.showToast("Por favor, llena todos los campos"); return; }
+    if(!terms) { window.showToast("Debes aceptar los términos y condiciones"); return; }
+
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+      
+      // Save extra user data in Firestore
+      await setDoc(doc(db, "users", user.uid), {
+        fullName: name,
+        email: email,
+        city: city,
+        points: 100, // Bono de bienvenida
+        createdAt: new Date().toISOString()
+      });
+
+      window.showToast('✓ ¡Registro Exitoso en la Base de Datos! Tu código BIENVENIDA15 ya está activo');
+      window.spawnConfetti(); window.spawnConfetti();
+      setTimeout(()=>window.openBonoModal(),600);
+      
+    } catch (error) {
+      console.error(error);
+      if(error.code === 'auth/email-already-in-use') window.showToast('❌ Este correo ya está registrado');
+      else if(error.code === 'auth/weak-password') window.showToast('❌ La contraseña debe tener al menos 6 caracteres');
+      else window.showToast('❌ Ocurrió un error al registrar: ' + error.message);
+    }
+  };
+
+  window.handleLogin = async function() {
+    const email = document.querySelector('#formLogin input[type="email"]').value;
+    const password = document.querySelector('#formLogin input[type="password"]').value;
+
+    if(!email || !password) { window.showToast("Ingresa tu correo y contraseña"); return; }
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      window.showToast('✓ ¡Bienvenida de vuelta a Velunisa!');
+      showUserProfile(email, 100);
+    } catch (error) {
+      console.error(error);
+      if(error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+        window.showToast('❌ Correo o contraseña incorrectos');
+      } else {
+        window.showToast('❌ ' + error.message);
+      }
+    }
+  };
+
+  window.handleLogout = async function() {
+    await signOut(auth);
+    window.showToast('Sesión cerrada correctamente');
+    document.getElementById('formProfile').style.display='none';
+    document.querySelector('.tab-btns').style.display='flex';
+    switchTab('login');
+  };
+
+  function showUserProfile(nameOrEmail, points) {
+    document.querySelector('.tab-btns').style.display='none';
+    document.getElementById('formReg').style.display='none';
+    document.getElementById('formLogin').style.display='none';
+    var prof = document.getElementById('formProfile');
+    prof.style.display='block';
+    document.getElementById('profileName').textContent = "¡Hola, " + nameOrEmail.split('@')[0] + "!";
+    document.getElementById('profilePoints').textContent = points;
+    document.getElementById('pointsBar').style.width = Math.min((points/150)*100, 100) + '%';
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    if(user) {
+      // Intentar obtener info de Firestore si existe
+      showUserProfile(user.email, 100);
+    }
+  });
+
+ 
