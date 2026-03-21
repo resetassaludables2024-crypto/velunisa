@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Velunisa — Cargando...</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      background:#231E18;
+      color:#F5EFE0;
+      font-family:'Jost',sans-serif;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    /* Fondo con partículas */
+    .bg-glow{
+      position:fixed;inset:0;
+      background:radial-gradient(ellipse at 50% 50%, rgba(196,149,74,.08) 0%, transparent 70%);
+      pointer-events:none;
+    }
+
+    /* Logo */
+    .logo-wrap{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:32px;
+      z-index:2;
+    }
+
+    .logo-svg{
+      filter:drop-shadow(0 0 40px rgba(196,149,74,.3));
+      animation:logoFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes logoFloat{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-12px);}
+    }
+
+    /* Llama animada */
+    .flame-g{
+      animation:flicker 2.4s ease-in-out infinite;
+      transform-origin:80px 15px;
+    }
+    @keyframes flicker{
+      0%,100%{opacity:1;transform:scaleX(1) scaleY(1);}
+      25%{opacity:.85;transform:scaleX(.92) scaleY(1.06);}
+      50%{opacity:.95;transform:scaleX(1.06) scaleY(.95);}
+      75%{opacity:.88;transform:scaleX(.96) scaleY(1.04);}
+    }
+
+    /* Orbe giratorio */
+    .orb-g{
+      animation:orbit 40s linear infinite;
+      transform-origin:80px 84px;
+    }
+    @keyframes orbit{
+      from{transform:rotate(0deg);}
+      to{transform:rotate(360deg);}
+    }
+
+    /* Pulso de fondo */
+    .glow-el{animation:glowPulse 3s ease-in-out infinite;}
+    @keyframes glowPulse{
+      0%,100%{opacity:.06;}
+      50%{opacity:.18;}
+    }
+
+    /* Nombre */
+    .brand-name{
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.2rem;
+      font-weight:300;
+      letter-spacing:.5em;
+      text-transform:uppercase;
+      color:#F5EFE0;
+      animation:fadeIn 1s ease both;
+    }
+
+    .brand-tagline{
+      font-size:.72rem;
+      font-weight:300;
+      letter-spacing:.55em;
+      text-transform:uppercase;
+      color:rgba(196,149,74,.6);
+      margin-top:-20px;
+      animation:fadeIn 1.3s ease both;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(10px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    /* Barra de carga */
+    .loader-wrap{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:14px;
+      animation:fadeIn 1.6s ease both;
+    }
+
+    .loader-bar{
+      width:180px;
+      height:1px;
+      background:rgba(196,149,74,.15);
+      border-radius:100px;
+      overflow:hidden;
+    }
+    .loader-fill{
+      height:100%;
+      background:linear-gradient(90deg, #C4954A, #D4A847, #C4954A);
+      background-size:200% auto;
+      border-radius:100px;
+      animation:loadFill 3s ease-in-out infinite, shimmer 2s linear infinite;
+    }
+    @keyframes loadFill{
+      0%{width:0%;}
+      60%{width:85%;}
+      100%{width:100%;}
+    }
+    @keyframes shimmer{
+      0%{background-position:200% center;}
+      100%{background-position:-200% center;}
+    }
+
+    .loader-text{
+      font-size:.68rem;
+      letter-spacing:.35em;
+      text-transform:uppercase;
+      color:rgba(196,149,74,.5);
+      animation:blink 2s ease-in-out infinite;
+    }
+    @keyframes blink{
+      0%,100%{opacity:.5;}
+      50%{opacity:1;}
+    }
+
+    /* Partículas flotantes */
+    .particle{
+      position:fixed;
+      border-radius:50%;
+      background:rgba(196,149,74,.4);
+      pointer-events:none;
+      animation:particleFloat linear infinite;
+    }
+    @keyframes particleFloat{
+      0%{transform:translateY(100vh) rotate(0deg);opacity:0;}
+      10%{opacity:1;}
+      90%{opacity:.5;}
+      100%{transform:translateY(-10vh) rotate(720deg);opacity:0;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+
+  <!-- Partículas -->
+  <div class="particle" style="width:3px;height:3px;left:15%;animation-duration:8s;animation-delay:0s;"></div>
+  <div class="particle" style="width:2px;height:2px;left:30%;animation-duration:11s;animation-delay:2s;"></div>
+  <div class="particle" style="width:4px;height:4px;left:50%;animation-duration:9s;animation-delay:1s;"></div>
+  <div class="particle" style="width:2px;height:2px;left:70%;animation-duration:12s;animation-delay:3s;"></div>
+  <div class="particle" style="width:3px;height:3px;left:85%;animation-duration:10s;animation-delay:0.5s;"></div>
+  <div class="particle" style="width:2px;height:2px;left:22%;animation-duration:14s;animation-delay:4s;"></div>
+  <div class="particle" style="width:3px;height:3px;left:60%;animation-duration:7s;animation-delay:1.5s;"></div>
+
+  <div class="logo-wrap">
+
+    <!-- Logo SVG animado -->
+    <svg class="logo-svg" width="180" height="202" viewBox="0 0 160 188" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hvg" x1="18" y1="78" x2="142" y2="172" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#DDB95A"/>
+          <stop offset="40%" stop-color="#B8892E"/>
+          <stop offset="100%" stop-color="#C9A040"/>
+        </linearGradient>
+        <linearGradient id="hcg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#DDB95A"/>
+          <stop offset="55%" stop-color="#B8892E"/>
+          <stop offset="100%" stop-color="#7A5008"/>
+        </linearGradient>
+        <linearGradient id="hfg" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#B8892E"/>
+          <stop offset="55%" stop-color="#DDB95A"/>
+          <stop offset="100%" stop-color="#FFF0A0"/>
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Fondo pulsante -->
+      <ellipse class="glow-el" cx="80" cy="84" rx="72" ry="72" fill="#B8892E" fill-opacity=".08"/>
+
+      <!-- Orbe giratorio -->
+      <g class="orb-g">
+        <circle cx="80" cy="84" r="68" stroke="#C4954A" stroke-width=".4" stroke-dasharray="1.5 7" opacity=".2"/>
+      </g>
+
+      <!-- Círculo interior -->
+      <circle cx="80" cy="84" r="56" stroke="#C4954A" stroke-width="1.1" opacity=".28" fill="none"/>
+
+      <!-- Puntos decorativos -->
+      <circle cx="28" cy="68" r="2.2" fill="#B8892E" opacity=".7"/>
+      <circle cx="22" cy="84" r="1.6" fill="#B8892E" opacity=".48"/>
+      <circle cx="28" cy="100" r="2" fill="#B8892E" opacity=".6"/>
+      <circle cx="132" cy="64" r="1.4" fill="#B8892E" opacity=".38"/>
+
+      <!-- Vela -->
+      <rect x="67" y="40" width="26" height="34" rx="3.5" fill="url(#hcg)"/>
+      <line x1="80" y1="40" x2="80" y2="33" stroke="#6A4008" stroke-width="1.6" stroke-linecap="round"/>
+
+      <!-- Llama animada -->
+      <g class="flame-g" filter="url(#glow)">
+        <path d="M76 33 C73.5 25 74 16 76 6 C76.8 14 76.5 23 76 33Z" fill="url(#hfg)" opacity=".82"/>
+        <path d="M84 33 C86.5 25 86 16 84 7 C83.2 14 83.5 23 84 33Z" fill="url(#hfg)" opacity=".82"/>
+        <path d="M80 33 C76.5 21 77 8 80 -4 C83 8 83.5 21 80 33Z" fill="url(#hfg)" opacity=".97"/>
+        <path d="M80 33 C78.2 23 78.8 12 80 2 C81.2 12 81.8 23 80 33Z" fill="#FFF0A0" opacity=".85"/>
+        <circle cx="80" cy="-3" r="4" fill="#FFF0A0" opacity=".94"/>
+        <circle cx="80" cy="-3" r="2" fill="#FFFFFF" opacity=".88"/>
+      </g>
+
+      <!-- Resplandor llama -->
+      <ellipse class="glow-el" cx="80" cy="18" rx="24" ry="16" fill="#B8892E" opacity=".1"/>
+
+      <!-- V del logo -->
+      <path d="M18 84 L80 172 L142 84" stroke="url(#hvg)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M18 84 L80 172 L142 84" stroke="#FFF0A0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".1"/>
+
+      <!-- Líneas horizontales -->
+      <line x1="4" y1="84" x2="30" y2="84" stroke="#B8892E" stroke-width="2.8" stroke-linecap="round" opacity=".9"/>
+      <line x1="8" y1="78" x2="8" y2="90" stroke="#B8892E" stroke-width="1.4" stroke-linecap="round" opacity=".52"/>
+      <line x1="130" y1="84" x2="156" y2="84" stroke="#B8892E" stroke-width="2.8" stroke-linecap="round" opacity=".9"/>
+      <line x1="152" y1="78" x2="152" y2="90" stroke="#B8892E" stroke-width="1.4" stroke-linecap="round" opacity=".52"/>
+
+      <!-- Diamante central -->
+      <rect x="77" y="124" width="6.5" height="6.5" rx=".8" transform="rotate(45 80.25 127.25)" fill="#C9A040" opacity=".65"/>
+
+      <!-- Punto inferior -->
+      <circle cx="80" cy="172" r="4.8" fill="#C9A040" opacity=".92"/>
+      <circle cx="80" cy="172" r="2.2" fill="#FFF0A0"/>
+    </svg>
+
+    <div class="brand-name">Velunisa</div>
+    <div class="brand-tagline">Alchemy Aromas</div>
+
+    <div class="loader-wrap">
+      <div class="loader-bar">
+        <div class="loader-fill"></div>
+      </div>
+      <div class="loader-text">Preparando tu ritual...</div>
+    </div>
+
+  </div>
+
+  <script>
+    // Verificar si la app ya está lista y redirigir
+    let intentos = 0;
+    const maxIntentos = 30;
+
+    async function verificarApp() {
+      try {
+        const res = await fetch('/api/productos', { signal: AbortSignal.timeout(3000) });
+        if (res.ok) {
+          // App lista — redirigir
+          document.querySelector('.loader-text').textContent = '¡Lista! Entrando...';
+          setTimeout(() => window.location.href = '/', 500);
+          return;
+        }
+      } catch(e) {}
+
+      intentos++;
+      if (intentos < maxIntentos) {
+        setTimeout(verificarApp, 2000);
+      } else {
+        document.querySelector('.loader-text').textContent = 'Tardando más de lo normal...';
+        setTimeout(() => window.location.href = '/', 1000);
+      }
+    }
+
+    // Esperar 2s antes de empezar a verificar
+    setTimeout(verificarApp, 2000);
+  </script>
+
+</body>
+</html>
